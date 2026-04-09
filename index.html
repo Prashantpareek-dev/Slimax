@@ -1,2258 +1,2874 @@
 <!DOCTYPE html>
 <html lang="gu">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Slimax – Natural Ayurvedic Fat Management</title>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@300;400;500;600;700&family=Halant:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --light: #DEE0E4;
-    --pink: #be3e99;
-    --dark-pink: #86175a;
-    --black: #000100;
-    --white: #ffffff;
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slimax – Natural Ayurvedic Fat Management</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@300;400;500;600;700&family=Halant:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --light: #DEE0E4;
+      --pink: #be3e99;
+      --dark-pink: #86175a;
+      --black: #000100;
+      --white: #ffffff;
+    }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-  body {
-    background: var(--black);
-    font-family: 'Halant', 'Hind Vadodara', serif;
-    display: flex;
-    justify-content: center;
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
+    body {
+      background: var(--black);
+      font-family: 'Halant', 'Hind Vadodara', serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
 
-  .page-wrap {
-    width: 100%;
-    max-width: 450px;
-    background: var(--black);
-    position: relative;
-    overflow: hidden;
-  }
+    .page-wrap {
+      width: 100%;
+      max-width: 450px;
+      background: var(--black);
+      position: relative;
+      overflow: hidden;
+    }
 
-  /* ===== ANIMATIONS ===== */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(40px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.04); }
-  }
-  @keyframes shimmer {
-    0% { background-position: -200% center; }
-    100% { background-position: 200% center; }
-  }
-  @keyframes floatY {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
-  }
-  @keyframes ripple {
-    0% { transform: scale(0); opacity: 1; }
-    100% { transform: scale(4); opacity: 0; }
-  }
-  @keyframes glow {
-    0%, 100% { box-shadow: 0 0 20px rgba(190,62,153,0.4); }
-    50% { box-shadow: 0 0 40px rgba(190,62,153,0.9), 0 0 80px rgba(134,23,90,0.4); }
-  }
-  @keyframes ticker {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-  @keyframes spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
 
-  /* ===== TICKER ===== */
-  .ticker-wrap {
-    background: var(--pink);
-    padding: 10px 0;
-    overflow: hidden;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-  .ticker-inner {
-    display: flex;
-    white-space: nowrap;
-    animation: ticker 18s linear infinite;
-  }
-  .ticker-inner span {
-    color: var(--white);
-    font-size: 1rem;
-    font-weight: 600;
-    padding: 0 30px;
-    letter-spacing: 1px;
-  }
-  .ticker-inner span::before {
-    content: '✦ ';
-    color: var(--light);
-  }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-  /* ===== HERO SECTION ===== */
-  .hero {
-    background: linear-gradient(160deg, var(--black) 0%, #1a001a 50%, #0d0008 100%);
-    padding: 0 0 50px;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    top: -80px; right: -80px;
-    width: 280px; height: 280px;
-    background: radial-gradient(circle, rgba(190,62,153,0.3) 0%, transparent 70%);
-    border-radius: 50%;
-    pointer-events: none;
-  }
-  .hero::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: -60px;
-    width: 200px; height: 200px;
-    background: radial-gradient(circle, rgba(134,23,90,0.25) 0%, transparent 70%);
-    border-radius: 50%;
-    pointer-events: none;
-  }
+    @keyframes pulse {
 
-  .hero-badge {
-    background: linear-gradient(135deg, var(--pink), var(--dark-pink));
-    color: var(--white);
-    font-size: 0.9rem;
-    font-weight: 700;
-    padding: 8px 20px;
-    display: inline-block;
-    margin: 20px 20px 0;
-    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    animation: fadeUp 0.6s ease forwards;
-  }
+      0%,
+      100% {
+        transform: scale(1);
+      }
 
-  .hero-headline {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--white);
-    line-height: 1.3;
-    padding: 20px 22px 0;
-    animation: fadeUp 0.7s ease forwards;
-  }
-  .hero-headline .highlight {
-    background: linear-gradient(90deg, var(--pink), #f06fcc, var(--pink));
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: shimmer 3s linear infinite;
-  }
+      50% {
+        transform: scale(1.04);
+      }
+    }
 
-  .hero-sub {
-    font-size: 1.15rem;
-    color: var(--light);
-    padding: 16px 22px;
-    line-height: 1.7;
-    opacity: 0.9;
-    animation: fadeUp 0.8s ease forwards;
-  }
+    @keyframes shimmer {
+      0% {
+        background-position: -200% center;
+      }
 
-  .hero-product-wrap {
-    position: relative;
-    margin: 10px auto;
-    width: 260px;
-    height: 280px;
-    animation: floatY 4s ease-in-out infinite;
-  }
-  .hero-product-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    filter: drop-shadow(0 10px 40px rgba(190,62,153,0.6));
-    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-    transition: clip-path 0.4s;
-  }
-  .hero-product-wrap:hover img {
-    clip-path: polygon(10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%, 0% 10%);
-  }
-  .hero-product-wrap .glow-ring {
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: 280px; height: 280px;
-    border-radius: 50%;
-    border: 2px solid rgba(190,62,153,0.3);
-    animation: glow 2s ease-in-out infinite;
-    pointer-events: none;
-  }
+      100% {
+        background-position: 200% center;
+      }
+    }
 
-  .hero-cta {
-    display: block;
-    margin: 18px 20px;
-    background: linear-gradient(135deg, var(--pink), var(--dark-pink));
-    color: var(--white);
-    text-align: center;
-    font-size: 1.25rem;
-    font-weight: 700;
-    padding: 18px 30px;
-    border-radius: 0;
-    clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%, 5% 50%);
-    text-decoration: none;
-    letter-spacing: 1px;
-    position: relative;
-    overflow: hidden;
-    animation: pulse 2.5s ease-in-out infinite;
-    cursor: pointer;
-    border: none;
-    transition: transform 0.2s, filter 0.2s;
-  }
-  .hero-cta:hover { filter: brightness(1.2); transform: scale(1.02); }
-  .hero-cta:active { transform: scale(0.97); }
-  .hero-cta .ripple-el {
-    position: absolute;
-    border-radius: 50%;
-    background: rgba(255,255,255,0.3);
-    width: 10px; height: 10px;
-    animation: ripple 0.6s linear;
-    pointer-events: none;
-  }
+    @keyframes floatY {
 
-  /* ===== PAIN SECTION ===== */
-  .pain-section {
-    background: var(--white);
-    padding: 40px 0 20px;
-    position: relative;
-  }
-  .section-label {
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--pink);
-    text-align: center;
-    margin-bottom: 8px;
-  }
-  .section-title {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--black);
-    text-align: center;
-    padding: 0 20px 20px;
-    line-height: 1.3;
-  }
-  .pain-grid {
-    display: grid;
-    gap: 0;
-  }
-  .pain-item {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    min-height: 160px;
-    position: relative;
-    overflow: hidden;
-    cursor: pointer;
-    transition: transform 0.3s;
-  }
-  .pain-item:nth-child(even) { grid-template-columns: 1fr 1fr; direction: rtl; }
-  .pain-item:nth-child(even) > * { direction: ltr; }
-  .pain-img-side {
-    position: relative;
-    overflow: hidden;
-  }
-  .pain-img-side img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.5s;
-    clip-path: polygon(0 0, 90% 0, 100% 100%, 0 100%);
-  }
-  .pain-item:nth-child(even) .pain-img-side img {
-    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
-  }
-  .pain-item:hover .pain-img-side img { transform: scale(1.08); }
-  .pain-text-side {
-    background: var(--black);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 20px 16px;
-    position: relative;
-  }
-  .pain-item:nth-child(even) .pain-text-side { background: var(--dark-pink); }
-  .pain-text-side .pain-icon {
-    font-size: 2rem;
-    margin-bottom: 8px;
-    display: block;
-  }
-  .pain-text-side p {
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: var(--white);
-    line-height: 1.4;
-  }
-  .pain-item:hover { transform: scale(1.01); z-index: 2; }
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
 
-  .pain-message {
-    background: linear-gradient(135deg, var(--dark-pink), var(--pink));
-    margin: 20px;
-    padding: 22px 20px;
-    clip-path: polygon(0 8px, 8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
-    color: var(--white);
-    font-size: 1.15rem;
-    font-weight: 600;
-    text-align: center;
-    line-height: 1.6;
-  }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
 
-  /* ===== PROBLEM CAUSE ===== */
-  .problem-section {
-    background: var(--black);
-    padding: 50px 0;
-    position: relative;
-    overflow: hidden;
-  }
-  .problem-section::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: radial-gradient(ellipse at top right, rgba(190,62,153,0.15) 0%, transparent 60%);
-    pointer-events: none;
-  }
-  .problem-section .section-title { color: var(--white); }
-  .problem-section .section-label { color: var(--light); opacity: 0.7; }
+    @keyframes ripple {
+      0% {
+        transform: scale(0);
+        opacity: 1;
+      }
 
-  .cause-zigzag {
-    padding: 0 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-  .cause-card {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(190,62,153,0.2);
-    border-radius: 0;
-    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
-    overflow: hidden;
-    cursor: pointer;
-    transition: border-color 0.3s, background 0.3s, transform 0.3s;
-  }
-  .cause-card:hover {
-    border-color: var(--pink);
-    background: rgba(190,62,153,0.1);
-    transform: translateX(6px);
-  }
-  .cause-card:active { transform: scale(0.98); }
-  .cause-card-inner {
-    display: flex;
-    align-items: stretch;
-    min-height: 120px;
-  }
-  .cause-img {
-    width: 120px;
-    flex-shrink: 0;
-    overflow: hidden;
-    position: relative;
-  }
-  .cause-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: saturate(0.8) hue-rotate(300deg);
-    transition: filter 0.3s, transform 0.3s;
-  }
-  .cause-card:hover .cause-img img { filter: saturate(1.2) hue-rotate(300deg); transform: scale(1.05); }
-  .cause-content {
-    padding: 18px 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    flex: 1;
-  }
-  .cause-num {
-    font-size: 2.2rem;
-    font-weight: 700;
-    color: var(--pink);
-    opacity: 0.4;
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-  .cause-title {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 4px;
-  }
-  .cause-desc {
-    font-size: 0.95rem;
-    color: var(--light);
-    opacity: 0.7;
-    line-height: 1.5;
-  }
+      100% {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
 
-  .cause-warning {
-    margin: 30px 20px 0;
-    padding: 22px 20px;
-    background: rgba(190,62,153,0.12);
-    border-left: 4px solid var(--pink);
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
-    color: var(--light);
-    font-size: 1.1rem;
-    font-weight: 600;
-    line-height: 1.6;
-  }
-  .cause-warning span { color: var(--pink); }
+    @keyframes glow {
 
-  /* ===== PRODUCT INTRO ===== */
-  .product-section {
-    background: linear-gradient(180deg, #0d0008 0%, #1a001a 100%);
-    padding: 50px 0;
-    position: relative;
-    text-align: center;
-  }
-  .product-section .section-title { color: var(--white); }
+      0%,
+      100% {
+        box-shadow: 0 0 20px rgba(190, 62, 153, 0.4);
+      }
 
-  .product-hero-img {
-    position: relative;
-    margin: 30px auto;
-    width: 220px;
-    height: 240px;
-  }
-  .product-hero-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    filter: drop-shadow(0 15px 50px rgba(190,62,153,0.7));
-    animation: floatY 3s ease-in-out infinite;
-  }
-  .product-hex-bg {
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: 260px; height: 260px;
-    background: radial-gradient(circle, rgba(190,62,153,0.15) 0%, transparent 70%);
-    pointer-events: none;
-  }
+      50% {
+        box-shadow: 0 0 40px rgba(190, 62, 153, 0.9), 0 0 80px rgba(134, 23, 90, 0.4);
+      }
+    }
 
-  .product-features {
-    padding: 0 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .feature-row {
-    display: flex;
-    gap: 14px;
-    align-items: stretch;
-    cursor: pointer;
-    transition: transform 0.3s;
-  }
-  .feature-row:hover { transform: translateX(6px); }
-  .feature-img {
-    width: 90px;
-    height: 90px;
-    flex-shrink: 0;
-    border-radius: 0;
-    overflow: hidden;
-    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-    background: var(--dark-pink);
-    transition: clip-path 0.4s;
-  }
-  .feature-row:hover .feature-img {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-  }
-  .feature-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s;
-  }
-  .feature-row:hover .feature-img img { transform: scale(1.1); }
-  .feature-text {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(190,62,153,0.2);
-    padding: 16px 14px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 15px 100%, 0 calc(100% - 15px));
-  }
-  .feature-text h4 {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--pink);
-    margin-bottom: 4px;
-  }
-  .feature-text p {
-    font-size: 0.95rem;
-    color: var(--light);
-    opacity: 0.85;
-    line-height: 1.5;
-  }
+    @keyframes ticker {
+      0% {
+        transform: translateX(0);
+      }
 
-  /* ===== HOW IT WORKS ===== */
-  .how-section {
-    background: var(--white);
-    padding: 50px 0;
-  }
-  .how-section .section-title { color: var(--black); }
-  .how-section .section-label { color: var(--dark-pink); }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
 
-  .mechanism-flow {
-    padding: 20px;
-    position: relative;
-  }
-  .mechanism-flow::before {
-    content: '';
-    position: absolute;
-    left: 60px;
-    top: 40px;
-    bottom: 40px;
-    width: 3px;
-    background: linear-gradient(180deg, var(--pink), var(--dark-pink));
-    opacity: 0.3;
-  }
-  .mech-step {
-    display: flex;
-    gap: 20px;
-    margin-bottom: 28px;
-    align-items: stretch;
-    cursor: pointer;
-    transition: transform 0.3s;
-  }
-  .mech-step:hover { transform: translateX(8px); }
-  .mech-step:last-child { margin-bottom: 0; }
-  .mech-num-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
-  .mech-num {
-    width: 48px; height: 48px;
-    background: linear-gradient(135deg, var(--pink), var(--dark-pink));
-    color: var(--white);
-    font-size: 1.2rem;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-    flex-shrink: 0;
-    transition: transform 0.3s;
-  }
-  .mech-step:hover .mech-num { transform: scale(1.1) rotate(15deg); }
-  .mech-content-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    flex: 1;
-  }
-  .mech-img {
-    width: 100%;
-    height: 110px;
-    overflow: hidden;
-    border-radius: 0;
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
-  }
-  .mech-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s;
-  }
-  .mech-step:hover .mech-img img { transform: scale(1.07); }
-  .mech-text { }
-  .mech-text h4 {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--black);
-    margin-bottom: 4px;
-  }
-  .mech-text p {
-    font-size: 0.98rem;
-    color: #444;
-    line-height: 1.5;
-  }
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
 
-  /* ===== AYURVEDA ===== */
-  .ayur-section {
-    background: var(--black);
-    padding: 50px 0;
-    position: relative;
-    overflow: hidden;
-  }
-  .ayur-section .section-title { color: var(--white); }
-  .ayur-section .section-label { color: var(--pink); }
+      to {
+        transform: rotate(360deg);
+      }
+    }
 
-  .ayur-hero-img {
-    width: calc(100% - 40px);
-    margin: 20px;
-    height: 200px;
-    overflow: hidden;
-    clip-path: polygon(0 0, 100% 0, 100% 80%, 90% 100%, 0 100%);
-    position: relative;
-  }
-  .ayur-hero-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: saturate(0.6) brightness(0.7) hue-rotate(280deg);
-    transition: filter 0.4s, transform 0.4s;
-  }
-  .ayur-hero-img:hover img { filter: saturate(1) brightness(0.9) hue-rotate(280deg); transform: scale(1.04); }
-  .ayur-hero-img .overlay-text {
-    position: absolute;
-    bottom: 20px; left: 20px;
-    color: var(--white);
-    font-size: 1.4rem;
-    font-weight: 700;
-  }
-  .ayur-hero-img .overlay-text span { color: var(--pink); }
+    /* ===== TICKER ===== */
+    .ticker-wrap {
+      background: var(--pink);
+      padding: 10px 0;
+      overflow: hidden;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
 
-  .ayur-cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    padding: 0 20px;
-  }
-  .ayur-card {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(190,62,153,0.25);
-    overflow: hidden;
-    cursor: pointer;
-    transition: border-color 0.3s, transform 0.3s;
-    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
-  }
-  .ayur-card:hover { border-color: var(--pink); transform: translateY(-4px); }
-  .ayur-card .card-img {
-    height: 100px;
-    overflow: hidden;
-  }
-  .ayur-card .card-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: hue-rotate(280deg) saturate(0.8);
-    transition: transform 0.4s, filter 0.4s;
-  }
-  .ayur-card:hover .card-img img { transform: scale(1.08); filter: hue-rotate(280deg) saturate(1.2); }
-  .ayur-card .card-body {
-    padding: 14px 12px;
-  }
-  .ayur-card .card-title {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--pink);
-    margin-bottom: 4px;
-  }
-  .ayur-card .card-desc {
-    font-size: 0.9rem;
-    color: var(--light);
-    opacity: 0.75;
-    line-height: 1.5;
-  }
+    .ticker-inner {
+      display: flex;
+      white-space: nowrap;
+      animation: ticker 18s linear infinite;
+    }
 
-  /* ===== COMPARISON ===== */
-  .compare-section {
-    background: var(--white);
-    padding: 50px 20px;
-  }
-  .compare-section .section-title { color: var(--black); }
-  .compare-section .section-label { color: var(--dark-pink); }
+    .ticker-inner span {
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0 30px;
+      letter-spacing: 1px;
+    }
 
-  .compare-table {
-    margin-top: 24px;
-    border-collapse: collapse;
-    width: 100%;
-    overflow: hidden;
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
-  }
-  .compare-table thead tr {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    background: var(--black);
-    padding: 14px 10px;
-    gap: 4px;
-  }
-  .compare-table thead th {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--white);
-    text-align: center;
-  }
-  .compare-table thead th:last-child {
-    color: var(--pink);
-  }
-  .compare-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    border-bottom: 1px solid rgba(0,0,0,0.08);
-    padding: 12px 10px;
-    gap: 4px;
-    cursor: pointer;
-    transition: background 0.2s;
-    align-items: center;
-  }
-  .compare-row:hover { background: rgba(190,62,153,0.06); }
-  .compare-row:last-child { border-bottom: none; }
-  .compare-row td {
-    font-size: 0.95rem;
-    color: var(--black);
-    text-align: center;
-    line-height: 1.4;
-  }
-  .compare-row td:first-child { font-weight: 600; color: #333; }
-  .compare-row td:last-child { font-weight: 600; color: var(--dark-pink); }
-  .compare-row td.bad { color: #999; text-decoration: line-through; font-weight: 400; }
+    .ticker-inner span::before {
+      content: '✦ ';
+      color: var(--light);
+    }
 
-  /* ===== INGREDIENTS ===== */
-  .ingredient-section {
-    background: var(--black);
-    padding: 50px 0;
-  }
-  .ingredient-section .section-title { color: var(--white); }
-  .ingredient-section .section-label { color: var(--light); opacity: 0.7; }
+    /* ===== HERO SECTION ===== */
+    .hero {
+      background: linear-gradient(160deg, var(--black) 0%, #1a001a 50%, #0d0008 100%);
+      padding: 0 0 50px;
+      position: relative;
+      overflow: hidden;
+    }
 
-  .ing-scroll {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding: 20px;
-  }
-  .ing-row {
-    display: flex;
-    gap: 16px;
-    align-items: stretch;
-    cursor: pointer;
-    transition: transform 0.3s;
-  }
-  .ing-row:nth-child(even) { flex-direction: row-reverse; }
-  .ing-row:hover { transform: scale(1.02); }
-  .ing-img {
-    width: 130px;
-    height: 130px;
-    flex-shrink: 0;
-    overflow: hidden;
-    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
-    background: var(--dark-pink);
-    transition: clip-path 0.4s;
-  }
-  .ing-row:hover .ing-img { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
-  .ing-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s;
-  }
-  .ing-row:hover .ing-img img { transform: scale(1.1); }
-  .ing-text {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 10px 0;
-  }
-  .ing-text h4 {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--pink);
-    margin-bottom: 6px;
-  }
-  .ing-text p {
-    font-size: 1rem;
-    color: var(--light);
-    opacity: 0.8;
-    line-height: 1.6;
-  }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(190, 62, 153, 0.3) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
 
-  /* ===== HOW TO USE ===== */
-  .howuse-section {
-    background: linear-gradient(135deg, var(--dark-pink), var(--pink));
-    padding: 50px 20px;
-    position: relative;
-    overflow: hidden;
-  }
-  .howuse-section::before {
-    content: '';
-    position: absolute;
-    top: -50px; right: -50px;
-    width: 200px; height: 200px;
-    background: rgba(255,255,255,0.08);
-    border-radius: 50%;
-  }
-  .howuse-section .section-title { color: var(--white); }
-  .howuse-section .section-label { color: rgba(255,255,255,0.7); }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: -60px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(134, 23, 90, 0.25) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
 
-  .howuse-hero-img {
-    width: 100%;
-    height: 180px;
-    overflow: hidden;
-    clip-path: polygon(0 10%, 10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%);
-    margin-bottom: 28px;
-  }
-  .howuse-hero-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.7;
-    transition: opacity 0.3s, transform 0.4s;
-  }
-  .howuse-hero-img:hover img { opacity: 1; transform: scale(1.04); }
+    .hero-badge {
+      background: linear-gradient(135deg, var(--pink), var(--dark-pink));
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 8px 20px;
+      display: inline-block;
+      margin: 20px 20px 0;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: fadeUp 0.6s ease forwards;
+    }
 
-  .use-steps {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-  .use-step {
-    display: flex;
-    gap: 16px;
-    align-items: stretch;
-    background: rgba(255,255,255,0.12);
-    padding: 16px;
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 20px 100%, 0 calc(100% - 20px));
-    cursor: pointer;
-    transition: background 0.3s, transform 0.3s;
-  }
-  .use-step:hover { background: rgba(255,255,255,0.22); transform: translateX(6px); }
-  .step-img {
-    width: 80px;
-    height: 80px;
-    flex-shrink: 0;
-    overflow: hidden;
-    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-    transition: clip-path 0.4s;
-  }
-  .use-step:hover .step-img { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
-  .step-img img { width: 100%; height: 100%; object-fit: cover; }
-  .step-text { flex: 1; display: flex; flex-direction: column; justify-content: center; }
-  .step-text .step-num {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: rgba(255,255,255,0.5);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 4px;
-  }
-  .step-text h4 { font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 3px; }
-  .step-text p { font-size: 0.95rem; color: rgba(255,255,255,0.8); line-height: 1.5; }
+    .hero-headline {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.3;
+      padding: 20px 22px 0;
+      animation: fadeUp 0.7s ease forwards;
+    }
 
-  /* ===== BEFORE AFTER ===== */
-  .ba-section {
-    background: var(--black);
-    padding: 50px 0;
-    overflow: hidden;
-  }
-  .ba-section .section-title { color: var(--white); }
-  .ba-section .section-label { color: var(--pink); }
+    .hero-headline .highlight {
+      background: linear-gradient(90deg, var(--pink), #f06fcc, var(--pink));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3s linear infinite;
+    }
 
-  .ba-container {
-    margin: 30px 20px 0;
-    position: relative;
-    overflow: hidden;
-    cursor: ew-resize;
-    user-select: none;
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%);
-  }
-  .ba-before, .ba-after {
-    position: relative;
-    width: 100%;
-    height: 320px;
-    overflow: hidden;
-  }
-  .ba-after {
-    position: absolute;
-    top: 0; left: 0;
-    clip-path: inset(0 50% 0 0);
-    transition: clip-path 0.1s;
-  }
-  .ba-before img, .ba-after img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .ba-before img { filter: brightness(0.7) saturate(0.4); }
-  .ba-after img { filter: brightness(1) saturate(1.2) hue-rotate(-10deg); }
-  .ba-divider {
-    position: absolute;
-    top: 0; left: 50%;
-    width: 3px;
-    height: 100%;
-    background: var(--pink);
-    transform: translateX(-50%);
-    z-index: 10;
-    box-shadow: 0 0 20px rgba(190,62,153,0.8);
-    transition: left 0.1s;
-  }
-  .ba-handle {
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: 50px; height: 50px;
-    background: var(--pink);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--white);
-    font-size: 1.2rem;
-    font-weight: 700;
-    z-index: 11;
-    box-shadow: 0 0 20px rgba(190,62,153,0.6);
-    transition: left 0.1s;
-    pointer-events: none;
-  }
-  .ba-label {
-    position: absolute;
-    bottom: 16px;
-    padding: 6px 14px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: var(--white);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-  .ba-label.before { left: 16px; background: rgba(0,0,0,0.6); }
-  .ba-label.after { right: 16px; background: rgba(190,62,153,0.8); }
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--light);
+      padding: 16px 22px;
+      line-height: 1.7;
+      opacity: 0.9;
+      animation: fadeUp 0.8s ease forwards;
+    }
 
-  .ba-points {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    padding: 24px 20px 0;
-  }
-  .ba-point {
-    overflow: hidden;
-    cursor: pointer;
-    transition: transform 0.3s;
-    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
-  }
-  .ba-point:hover { transform: scale(1.04); }
-  .ba-point-img {
-    height: 100px;
-    overflow: hidden;
-  }
-  .ba-point-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s;
-    filter: hue-rotate(280deg) saturate(0.6);
-  }
-  .ba-point:hover .ba-point-img img { transform: scale(1.08); filter: hue-rotate(280deg) saturate(1.1); }
-  .ba-point-text {
-    background: rgba(190,62,153,0.15);
-    padding: 12px 10px;
-    border: 1px solid rgba(190,62,153,0.2);
-    border-top: none;
-  }
-  .ba-point-text p {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--light);
-    text-align: center;
-    line-height: 1.4;
-  }
+    .hero-product-wrap {
+      position: relative;
+      margin: 10px auto;
+      width: 260px;
+      height: 280px;
+      animation: floatY 4s ease-in-out infinite;
+    }
 
-  /* ===== CERTIFIED ===== */
-  .cert-section {
-    background: var(--white);
-    padding: 40px 20px;
-  }
-  .cert-section .section-title { color: var(--black); }
+    .hero-product-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 40px rgba(190, 62, 153, 0.6));
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      transition: clip-path 0.4s;
+    }
 
-  .cert-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-top: 24px;
-  }
-  .cert-item {
-    display: flex;
-    gap: 16px;
-    align-items: stretch;
-    border: 1px solid rgba(0,0,0,0.1);
-    overflow: hidden;
-    cursor: pointer;
-    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
-  }
-  .cert-item:hover { border-color: var(--pink); transform: translateX(6px); box-shadow: 4px 0 0 var(--pink); }
-  .cert-img {
-    width: 100px;
-    flex-shrink: 0;
-    overflow: hidden;
-  }
-  .cert-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s;
-  }
-  .cert-item:hover .cert-img img { transform: scale(1.08); }
-  .cert-body {
-    padding: 18px 14px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .cert-badge {
-    display: inline-block;
-    background: linear-gradient(135deg, var(--pink), var(--dark-pink));
-    color: var(--white);
-    font-size: 0.8rem;
-    font-weight: 700;
-    padding: 3px 10px;
-    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
-    letter-spacing: 1px;
-    margin-bottom: 6px;
-    width: fit-content;
-  }
-  .cert-body h4 { font-size: 1rem; font-weight: 700; color: var(--black); margin-bottom: 3px; }
-  .cert-body p { font-size: 0.9rem; color: #666; line-height: 1.5; }
+    .hero-product-wrap:hover img {
+      clip-path: polygon(10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%, 0% 10%);
+    }
 
-  /* ===== OFFER SECTION ===== */
-  .offer-section {
-    background: var(--black);
-    padding: 50px 0;
-    position: relative;
-    overflow: hidden;
-  }
-  .offer-section::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at center, rgba(190,62,153,0.2) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .offer-section .section-title { color: var(--white); }
-  .offer-section .section-label { color: var(--pink); }
+    .hero-product-wrap .glow-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 2px solid rgba(190, 62, 153, 0.3);
+      animation: glow 2s ease-in-out infinite;
+      pointer-events: none;
+    }
 
-  .offer-hero-img {
-    width: calc(100% - 40px);
-    height: 160px;
-    margin: 20px;
-    overflow: hidden;
-    clip-path: polygon(0 0, 100% 0, 100% 80%, 80% 100%, 0 100%);
-  }
-  .offer-hero-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: brightness(0.5) hue-rotate(280deg);
-    transition: filter 0.3s, transform 0.3s;
-  }
-  .offer-hero-img:hover img { filter: brightness(0.7) hue-rotate(280deg); transform: scale(1.04); }
+    .hero-cta {
+      display: block;
+      margin: 18px 20px;
+      background: linear-gradient(135deg, var(--pink), var(--dark-pink));
+      color: var(--white);
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      padding: 18px 30px;
+      border-radius: 0;
+      clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%, 5% 50%);
+      text-decoration: none;
+      letter-spacing: 1px;
+      position: relative;
+      overflow: hidden;
+      animation: pulse 2.5s ease-in-out infinite;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s, filter 0.2s;
+    }
 
-  .offer-boxes {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    padding: 0 20px;
-    margin-bottom: 24px;
-  }
-  .offer-box {
-    background: rgba(190,62,153,0.12);
-    border: 1px solid rgba(190,62,153,0.3);
-    padding: 18px 14px;
-    text-align: center;
-    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
-    cursor: pointer;
-    transition: background 0.3s, transform 0.3s, border-color 0.3s;
-  }
-  .offer-box:hover { background: rgba(190,62,153,0.25); transform: translateY(-4px); border-color: var(--pink); }
-  .offer-box .offer-icon { font-size: 2.5rem; display: block; margin-bottom: 8px; }
-  .offer-box h4 { font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 4px; }
-  .offer-box p { font-size: 0.9rem; color: var(--light); opacity: 0.75; line-height: 1.4; }
+    .hero-cta:hover {
+      filter: brightness(1.2);
+      transform: scale(1.02);
+    }
 
-  .offer-highlight {
-    margin: 0 20px;
-    background: linear-gradient(135deg, var(--pink), var(--dark-pink));
-    padding: 22px 20px;
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
-    text-align: center;
-  }
-  .offer-highlight h3 {
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 6px;
-  }
-  .offer-highlight p { font-size: 1rem; color: rgba(255,255,255,0.85); line-height: 1.5; }
-  .offer-highlight .big-price {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: var(--white);
-    display: block;
-    margin: 10px 0 4px;
-  }
-  .offer-highlight .old-price {
-    font-size: 1.1rem;
-    color: rgba(255,255,255,0.6);
-    text-decoration: line-through;
-    display: block;
-    margin-bottom: 8px;
-  }
+    .hero-cta:active {
+      transform: scale(0.97);
+    }
 
-  /* ===== ORDER FORM ===== */
-  .order-section {
-    background: var(--white);
-    padding: 50px 20px;
-  }
-  .order-section .section-title { color: var(--black); }
-  .order-section .section-label { color: var(--dark-pink); }
+    .hero-cta .ripple-el {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      width: 10px;
+      height: 10px;
+      animation: ripple 0.6s linear;
+      pointer-events: none;
+    }
 
-  .order-form {
-    margin-top: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .form-group { display: flex; flex-direction: column; gap: 6px; }
-  .form-group label {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--black);
-    letter-spacing: 0.5px;
-  }
-  .form-group input,
-  .form-group select,
-  .form-group textarea {
-    background: rgba(0,0,0,0.04);
-    border: 2px solid rgba(0,0,0,0.1);
-    padding: 14px 16px;
-    font-family: 'Halant', serif;
-    font-size: 1.05rem;
-    color: var(--black);
-    outline: none;
-    transition: border-color 0.3s, background 0.3s;
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
-    border-radius: 0;
-    appearance: none;
-    width: 100%;
-  }
-  .form-group input:focus,
-  .form-group select:focus,
-  .form-group textarea:focus {
-    border-color: var(--pink);
-    background: rgba(190,62,153,0.04);
-  }
-  .qty-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-  .qty-option {
-    position: relative;
-    cursor: pointer;
-  }
-  .qty-option input[type="radio"] { display: none; }
-  .qty-option label {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 14px 8px;
-    border: 2px solid rgba(0,0,0,0.12);
-    background: white;
-    cursor: pointer;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--black);
-    text-align: center;
-    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
-    transition: border-color 0.3s, background 0.3s, color 0.3s;
-    line-height: 1.4;
-  }
-  .qty-option input[type="radio"]:checked + label {
-    border-color: var(--pink);
-    background: var(--pink);
-    color: var(--white);
-  }
-  .qty-option label .qty-num { font-size: 1.3rem; font-weight: 700; display: block; }
-  .qty-option label .qty-price { font-size: 0.85rem; opacity: 0.75; display: block; margin-top: 2px; }
+    /* ===== PAIN SECTION ===== */
+    .pain-section {
+      background: var(--white);
+      padding: 40px 0 20px;
+      position: relative;
+    }
 
-  .submit-btn {
-    background: linear-gradient(135deg, var(--pink), var(--dark-pink));
-    color: var(--white);
-    padding: 20px 30px;
-    font-family: 'Halant', serif;
-    font-size: 1.3rem;
-    font-weight: 700;
-    border: none;
-    cursor: pointer;
-    clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%, 5% 50%);
-    letter-spacing: 1px;
-    width: 100%;
-    position: relative;
-    overflow: hidden;
-    transition: filter 0.3s, transform 0.2s;
-    animation: pulse 2.5s ease-in-out infinite;
-  }
-  .submit-btn:hover { filter: brightness(1.15); }
-  .submit-btn:active { transform: scale(0.97); }
-  .submit-btn.loading { pointer-events: none; opacity: 0.8; }
-  .submit-btn .btn-loader {
-    display: none;
-    width: 22px; height: 22px;
-    border: 3px solid rgba(255,255,255,0.3);
-    border-top-color: white;
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-    margin: 0 auto;
-  }
-  .submit-btn.loading .btn-text { display: none; }
-  .submit-btn.loading .btn-loader { display: block; }
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--pink);
+      text-align: center;
+      margin-bottom: 8px;
+    }
 
-  .order-trust {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-top: 16px;
-  }
-  .trust-badge {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #444;
-  }
-  .trust-badge span:first-child { font-size: 1.2rem; }
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--black);
+      text-align: center;
+      padding: 0 20px 20px;
+      line-height: 1.3;
+    }
 
-  /* ===== REVIEWS ===== */
-  .review-section {
-    background: var(--black);
-    padding: 50px 0;
-  }
-  .review-section .section-title { color: var(--white); }
-  .review-section .section-label { color: var(--pink); }
+    .pain-grid {
+      display: grid;
+      gap: 0;
+    }
 
-  .review-cards {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding: 20px;
-  }
-  .review-card {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(190,62,153,0.2);
-    overflow: hidden;
-    cursor: pointer;
-    transition: border-color 0.3s, transform 0.3s;
-    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
-  }
-  .review-card:hover { border-color: var(--pink); transform: scale(1.02); }
-  .review-card-header {
-    display: flex;
-    gap: 14px;
-    align-items: center;
-    padding: 16px 16px 0;
-  }
-  .reviewer-img {
-    width: 60px; height: 60px;
-    border-radius: 0;
-    overflow: hidden;
-    flex-shrink: 0;
-    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-    background: var(--dark-pink);
-    transition: clip-path 0.4s;
-  }
-  .review-card:hover .reviewer-img { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
-  .reviewer-img img { width: 100%; height: 100%; object-fit: cover; }
-  .reviewer-info { flex: 1; }
-  .reviewer-info h4 { font-size: 1.05rem; font-weight: 700; color: var(--white); }
-  .stars { color: #ffd700; font-size: 1.1rem; margin: 2px 0; }
-  .reviewer-tag {
-    font-size: 0.8rem;
-    color: var(--pink);
-    font-weight: 600;
-  }
-  .review-result-img {
-    width: 100%;
-    height: 140px;
-    overflow: hidden;
-    margin-top: 14px;
-  }
-  .review-result-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: brightness(0.8) saturate(0.7) hue-rotate(280deg);
-    transition: filter 0.4s, transform 0.4s;
-  }
-  .review-card:hover .review-result-img img { filter: brightness(1) saturate(1) hue-rotate(280deg); transform: scale(1.04); }
-  .review-text {
-    padding: 16px;
-    font-size: 1rem;
-    color: var(--light);
-    opacity: 0.85;
-    line-height: 1.7;
-    font-style: italic;
-    border-top: 1px solid rgba(190,62,153,0.15);
-  }
-  .review-note {
-    text-align: center;
-    padding: 0 20px;
-    font-size: 0.9rem;
-    color: var(--light);
-    opacity: 0.5;
-    font-style: italic;
-  }
+    .pain-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 160px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
 
-  /* ===== FAQ ===== */
-  .faq-section {
-    background: var(--white);
-    padding: 50px 20px;
-  }
-  .faq-section .section-title { color: var(--black); }
-  .faq-section .section-label { color: var(--dark-pink); }
+    .pain-item:nth-child(even) {
+      grid-template-columns: 1fr 1fr;
+      direction: rtl;
+    }
 
-  .faq-list { margin-top: 24px; display: flex; flex-direction: column; gap: 0; }
-  .faq-item {
-    border-bottom: 1px solid rgba(0,0,0,0.08);
-    overflow: hidden;
-  }
-  .faq-q {
-    padding: 18px 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: pointer;
-    transition: color 0.3s;
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--black);
-    user-select: none;
-  }
-  .faq-q:hover { color: var(--pink); }
-  .faq-q .faq-icon {
-    width: 32px; height: 32px;
-    background: linear-gradient(135deg, var(--pink), var(--dark-pink));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 1.2rem;
-    font-weight: 700;
-    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-    flex-shrink: 0;
-    transition: transform 0.3s;
-  }
-  .faq-item.open .faq-q .faq-icon { transform: rotate(45deg); }
-  .faq-a {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.4s ease, padding 0.3s;
-    font-size: 1rem;
-    color: #444;
-    line-height: 1.7;
-    padding: 0;
-  }
-  .faq-item.open .faq-a { max-height: 200px; padding-bottom: 18px; }
+    .pain-item:nth-child(even)>* {
+      direction: ltr;
+    }
 
-  /* ===== DISCLAIMER ===== */
-  .disclaimer-section {
-    background: var(--black);
-    padding: 40px 20px;
-    border-top: 1px solid rgba(190,62,153,0.2);
-  }
-  .disclaimer-section p {
-    font-size: 0.9rem;
-    color: var(--light);
-    opacity: 0.5;
-    line-height: 1.8;
-    text-align: center;
-  }
-  .disclaimer-title {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--pink);
-    text-align: center;
-    margin-bottom: 12px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-  }
+    .pain-img-side {
+      position: relative;
+      overflow: hidden;
+    }
 
-  /* ===== FINAL CTA ===== */
-  .final-cta {
-    position: sticky;
-    bottom: 0;
-    background: linear-gradient(135deg, var(--dark-pink), var(--pink));
-    padding: 16px 20px;
-    z-index: 50;
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    box-shadow: 0 -8px 30px rgba(190,62,153,0.5);
-  }
-  .final-cta-text { flex: 1; }
-  .final-cta-text p { font-size: 0.85rem; color: rgba(255,255,255,0.8); }
-  .final-cta-text strong { font-size: 1.1rem; color: var(--white); display: block; }
-  .final-cta-btn {
-    background: var(--white);
-    color: var(--dark-pink);
-    padding: 12px 22px;
-    font-family: 'Halant', serif;
-    font-size: 1rem;
-    font-weight: 700;
-    border: none;
-    cursor: pointer;
-    clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%, 5% 50%);
-    white-space: nowrap;
-    transition: background 0.3s, color 0.3s, transform 0.2s;
-    animation: pulse 2s ease-in-out infinite;
-  }
-  .final-cta-btn:hover { background: var(--light); transform: scale(1.04); }
-  .final-cta-btn:active { transform: scale(0.96); }
+    .pain-img-side img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+      clip-path: polygon(0 0, 90% 0, 100% 100%, 0 100%);
+    }
 
-  /* Scroll reveal */
-  .reveal {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-</style>
+    .pain-item:nth-child(even) .pain-img-side img {
+      clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .pain-item:hover .pain-img-side img {
+      transform: scale(1.08);
+    }
+
+    .pain-text-side {
+      background: var(--black);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px 16px;
+      position: relative;
+    }
+
+    .pain-item:nth-child(even) .pain-text-side {
+      background: var(--dark-pink);
+    }
+
+    .pain-text-side .pain-icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .pain-text-side p {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.4;
+    }
+
+    .pain-item:hover {
+      transform: scale(1.01);
+      z-index: 2;
+    }
+
+    .pain-message {
+      background: linear-gradient(135deg, var(--dark-pink), var(--pink));
+      margin: 20px;
+      padding: 22px 20px;
+      clip-path: polygon(0 8px, 8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+      color: var(--white);
+      font-size: 1.15rem;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* ===== PROBLEM CAUSE ===== */
+    .problem-section {
+      background: var(--black);
+      padding: 50px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .problem-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(ellipse at top right, rgba(190, 62, 153, 0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .problem-section .section-title {
+      color: var(--white);
+    }
+
+    .problem-section .section-label {
+      color: var(--light);
+      opacity: 0.7;
+    }
+
+    .cause-zigzag {
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .cause-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(190, 62, 153, 0.2);
+      border-radius: 0;
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.3s, background 0.3s, transform 0.3s;
+    }
+
+    .cause-card:hover {
+      border-color: var(--pink);
+      background: rgba(190, 62, 153, 0.1);
+      transform: translateX(6px);
+    }
+
+    .cause-card:active {
+      transform: scale(0.98);
+    }
+
+    .cause-card-inner {
+      display: flex;
+      align-items: stretch;
+      min-height: 120px;
+    }
+
+    .cause-img {
+      width: 120px;
+      flex-shrink: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cause-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.8) hue-rotate(300deg);
+      transition: filter 0.3s, transform 0.3s;
+    }
+
+    .cause-card:hover .cause-img img {
+      filter: saturate(1.2) hue-rotate(300deg);
+      transform: scale(1.05);
+    }
+
+    .cause-content {
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .cause-num {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--pink);
+      opacity: 0.4;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .cause-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .cause-desc {
+      font-size: 0.95rem;
+      color: var(--light);
+      opacity: 0.7;
+      line-height: 1.5;
+    }
+
+    .cause-warning {
+      margin: 30px 20px 0;
+      padding: 22px 20px;
+      background: rgba(190, 62, 153, 0.12);
+      border-left: 4px solid var(--pink);
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+      color: var(--light);
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .cause-warning span {
+      color: var(--pink);
+    }
+
+    /* ===== PRODUCT INTRO ===== */
+    .product-section {
+      background: linear-gradient(180deg, #0d0008 0%, #1a001a 100%);
+      padding: 50px 0;
+      position: relative;
+      text-align: center;
+    }
+
+    .product-section .section-title {
+      color: var(--white);
+    }
+
+    .product-hero-img {
+      position: relative;
+      margin: 30px auto;
+      width: 220px;
+      height: 240px;
+    }
+
+    .product-hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 15px 50px rgba(190, 62, 153, 0.7));
+      animation: floatY 3s ease-in-out infinite;
+    }
+
+    .product-hex-bg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(190, 62, 153, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .product-features {
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .feature-row {
+      display: flex;
+      gap: 14px;
+      align-items: stretch;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .feature-row:hover {
+      transform: translateX(6px);
+    }
+
+    .feature-img {
+      width: 90px;
+      height: 90px;
+      flex-shrink: 0;
+      border-radius: 0;
+      overflow: hidden;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      background: var(--dark-pink);
+      transition: clip-path 0.4s;
+    }
+
+    .feature-row:hover .feature-img {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .feature-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .feature-row:hover .feature-img img {
+      transform: scale(1.1);
+    }
+
+    .feature-text {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(190, 62, 153, 0.2);
+      padding: 16px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 15px 100%, 0 calc(100% - 15px));
+    }
+
+    .feature-text h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--pink);
+      margin-bottom: 4px;
+    }
+
+    .feature-text p {
+      font-size: 0.95rem;
+      color: var(--light);
+      opacity: 0.85;
+      line-height: 1.5;
+    }
+
+    /* ===== HOW IT WORKS ===== */
+    .how-section {
+      background: var(--white);
+      padding: 50px 0;
+    }
+
+    .how-section .section-title {
+      color: var(--black);
+    }
+
+    .how-section .section-label {
+      color: var(--dark-pink);
+    }
+
+    .mechanism-flow {
+      padding: 20px;
+      position: relative;
+    }
+
+    .mechanism-flow::before {
+      content: '';
+      position: absolute;
+      left: 60px;
+      top: 40px;
+      bottom: 40px;
+      width: 3px;
+      background: linear-gradient(180deg, var(--pink), var(--dark-pink));
+      opacity: 0.3;
+    }
+
+    .mech-step {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 28px;
+      align-items: stretch;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .mech-step:hover {
+      transform: translateX(8px);
+    }
+
+    .mech-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .mech-num-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mech-num {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--pink), var(--dark-pink));
+      color: var(--white);
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      flex-shrink: 0;
+      transition: transform 0.3s;
+    }
+
+    .mech-step:hover .mech-num {
+      transform: scale(1.1) rotate(15deg);
+    }
+
+    .mech-content-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .mech-img {
+      width: 100%;
+      height: 110px;
+      overflow: hidden;
+      border-radius: 0;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+    }
+
+    .mech-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .mech-step:hover .mech-img img {
+      transform: scale(1.07);
+    }
+
+    .mech-text {}
+
+    .mech-text h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 4px;
+    }
+
+    .mech-text p {
+      font-size: 0.98rem;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    /* ===== AYURVEDA ===== */
+    .ayur-section {
+      background: var(--black);
+      padding: 50px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ayur-section .section-title {
+      color: var(--white);
+    }
+
+    .ayur-section .section-label {
+      color: var(--pink);
+    }
+
+    .ayur-hero-img {
+      width: calc(100% - 40px);
+      margin: 20px;
+      height: 200px;
+      overflow: hidden;
+      clip-path: polygon(0 0, 100% 0, 100% 80%, 90% 100%, 0 100%);
+      position: relative;
+    }
+
+    .ayur-hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.6) brightness(0.7) hue-rotate(280deg);
+      transition: filter 0.4s, transform 0.4s;
+    }
+
+    .ayur-hero-img:hover img {
+      filter: saturate(1) brightness(0.9) hue-rotate(280deg);
+      transform: scale(1.04);
+    }
+
+    .ayur-hero-img .overlay-text {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      color: var(--white);
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .ayur-hero-img .overlay-text span {
+      color: var(--pink);
+    }
+
+    .ayur-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 0 20px;
+    }
+
+    .ayur-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(190, 62, 153, 0.25);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.3s, transform 0.3s;
+      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+    }
+
+    .ayur-card:hover {
+      border-color: var(--pink);
+      transform: translateY(-4px);
+    }
+
+    .ayur-card .card-img {
+      height: 100px;
+      overflow: hidden;
+    }
+
+    .ayur-card .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: hue-rotate(280deg) saturate(0.8);
+      transition: transform 0.4s, filter 0.4s;
+    }
+
+    .ayur-card:hover .card-img img {
+      transform: scale(1.08);
+      filter: hue-rotate(280deg) saturate(1.2);
+    }
+
+    .ayur-card .card-body {
+      padding: 14px 12px;
+    }
+
+    .ayur-card .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--pink);
+      margin-bottom: 4px;
+    }
+
+    .ayur-card .card-desc {
+      font-size: 0.9rem;
+      color: var(--light);
+      opacity: 0.75;
+      line-height: 1.5;
+    }
+
+    /* ===== COMPARISON ===== */
+    .compare-section {
+      background: var(--white);
+      padding: 50px 20px;
+    }
+
+    .compare-section .section-title {
+      color: var(--black);
+    }
+
+    .compare-section .section-label {
+      color: var(--dark-pink);
+    }
+
+    .compare-table {
+      margin-top: 24px;
+      border-collapse: collapse;
+      width: 100%;
+      overflow: hidden;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+    }
+
+    .compare-table thead tr {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      background: var(--black);
+      padding: 14px 10px;
+      gap: 4px;
+    }
+
+    .compare-table thead th {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      text-align: center;
+    }
+
+    .compare-table thead th:last-child {
+      color: var(--pink);
+    }
+
+    .compare-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      padding: 12px 10px;
+      gap: 4px;
+      cursor: pointer;
+      transition: background 0.2s;
+      align-items: center;
+    }
+
+    .compare-row:hover {
+      background: rgba(190, 62, 153, 0.06);
+    }
+
+    .compare-row:last-child {
+      border-bottom: none;
+    }
+
+    .compare-row td {
+      font-size: 0.95rem;
+      color: var(--black);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .compare-row td:first-child {
+      font-weight: 600;
+      color: #333;
+    }
+
+    .compare-row td:last-child {
+      font-weight: 600;
+      color: var(--dark-pink);
+    }
+
+    .compare-row td.bad {
+      color: #999;
+      text-decoration: line-through;
+      font-weight: 400;
+    }
+
+    /* ===== INGREDIENTS ===== */
+    .ingredient-section {
+      background: var(--black);
+      padding: 50px 0;
+    }
+
+    .ingredient-section .section-title {
+      color: var(--white);
+    }
+
+    .ingredient-section .section-label {
+      color: var(--light);
+      opacity: 0.7;
+    }
+
+    .ing-scroll {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .ing-row {
+      display: flex;
+      gap: 16px;
+      align-items: stretch;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .ing-row:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    .ing-row:hover {
+      transform: scale(1.02);
+    }
+
+    .ing-img {
+      width: 130px;
+      height: 130px;
+      flex-shrink: 0;
+      overflow: hidden;
+      clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+      background: var(--dark-pink);
+      transition: clip-path 0.4s;
+    }
+
+    .ing-row:hover .ing-img {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .ing-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .ing-row:hover .ing-img img {
+      transform: scale(1.1);
+    }
+
+    .ing-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10px 0;
+    }
+
+    .ing-text h4 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--pink);
+      margin-bottom: 6px;
+    }
+
+    .ing-text p {
+      font-size: 1rem;
+      color: var(--light);
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    /* ===== HOW TO USE ===== */
+    .howuse-section {
+      background: linear-gradient(135deg, var(--dark-pink), var(--pink));
+      padding: 50px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .howuse-section::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 200px;
+      height: 200px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+    }
+
+    .howuse-section .section-title {
+      color: var(--white);
+    }
+
+    .howuse-section .section-label {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .howuse-hero-img {
+      width: 100%;
+      height: 180px;
+      overflow: hidden;
+      clip-path: polygon(0 10%, 10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%);
+      margin-bottom: 28px;
+    }
+
+    .howuse-hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.7;
+      transition: opacity 0.3s, transform 0.4s;
+    }
+
+    .howuse-hero-img:hover img {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+
+    .use-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .use-step {
+      display: flex;
+      gap: 16px;
+      align-items: stretch;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 16px;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .use-step:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateX(6px);
+    }
+
+    .step-img {
+      width: 80px;
+      height: 80px;
+      flex-shrink: 0;
+      overflow: hidden;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      transition: clip-path 0.4s;
+    }
+
+    .use-step:hover .step-img {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .step-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .step-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .step-text .step-num {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.5);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .step-text h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 3px;
+    }
+
+    .step-text p {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.5;
+    }
+
+    /* ===== BEFORE AFTER ===== */
+    .ba-section {
+      background: var(--black);
+      padding: 50px 0;
+      overflow: hidden;
+    }
+
+    .ba-section .section-title {
+      color: var(--white);
+    }
+
+    .ba-section .section-label {
+      color: var(--pink);
+    }
+
+    .ba-container {
+      margin: 30px 20px 0;
+      position: relative;
+      overflow: hidden;
+      cursor: ew-resize;
+      user-select: none;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%);
+    }
+
+    .ba-before,
+    .ba-after {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      overflow: hidden;
+    }
+
+    .ba-after {
+      position: absolute;
+      top: 0;
+      left: 0;
+      clip-path: inset(0 50% 0 0);
+      transition: clip-path 0.1s;
+    }
+
+    .ba-before img,
+    .ba-after img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ba-before img {
+      filter: brightness(0.7) saturate(0.4);
+    }
+
+    .ba-after img {
+      filter: brightness(1) saturate(1.2) hue-rotate(-10deg);
+    }
+
+    .ba-divider {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 3px;
+      height: 100%;
+      background: var(--pink);
+      transform: translateX(-50%);
+      z-index: 10;
+      box-shadow: 0 0 20px rgba(190, 62, 153, 0.8);
+      transition: left 0.1s;
+    }
+
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 50px;
+      height: 50px;
+      background: var(--pink);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 1.2rem;
+      font-weight: 700;
+      z-index: 11;
+      box-shadow: 0 0 20px rgba(190, 62, 153, 0.6);
+      transition: left 0.1s;
+      pointer-events: none;
+    }
+
+    .ba-label {
+      position: absolute;
+      bottom: 16px;
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .ba-label.before {
+      left: 16px;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .ba-label.after {
+      right: 16px;
+      background: rgba(190, 62, 153, 0.8);
+    }
+
+    .ba-points {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 24px 20px 0;
+    }
+
+    .ba-point {
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+    }
+
+    .ba-point:hover {
+      transform: scale(1.04);
+    }
+
+    .ba-point-img {
+      height: 100px;
+      overflow: hidden;
+    }
+
+    .ba-point-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+      filter: hue-rotate(280deg) saturate(0.6);
+    }
+
+    .ba-point:hover .ba-point-img img {
+      transform: scale(1.08);
+      filter: hue-rotate(280deg) saturate(1.1);
+    }
+
+    .ba-point-text {
+      background: rgba(190, 62, 153, 0.15);
+      padding: 12px 10px;
+      border: 1px solid rgba(190, 62, 153, 0.2);
+      border-top: none;
+    }
+
+    .ba-point-text p {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--light);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* ===== CERTIFIED ===== */
+    .cert-section {
+      background: var(--white);
+      padding: 40px 20px;
+    }
+
+    .cert-section .section-title {
+      color: var(--black);
+    }
+
+    .cert-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .cert-item {
+      display: flex;
+      gap: 16px;
+      align-items: stretch;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+    }
+
+    .cert-item:hover {
+      border-color: var(--pink);
+      transform: translateX(6px);
+      box-shadow: 4px 0 0 var(--pink);
+    }
+
+    .cert-img {
+      width: 100px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .cert-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .cert-item:hover .cert-img img {
+      transform: scale(1.08);
+    }
+
+    .cert-body {
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .cert-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--pink), var(--dark-pink));
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      width: fit-content;
+    }
+
+    .cert-body h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 3px;
+    }
+
+    .cert-body p {
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    /* ===== OFFER SECTION ===== */
+    .offer-section {
+      background: var(--black);
+      padding: 50px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .offer-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(190, 62, 153, 0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .offer-section .section-title {
+      color: var(--white);
+    }
+
+    .offer-section .section-label {
+      color: var(--pink);
+    }
+
+    .offer-hero-img {
+      width: calc(100% - 40px);
+      height: 160px;
+      margin: 20px;
+      overflow: hidden;
+      clip-path: polygon(0 0, 100% 0, 100% 80%, 80% 100%, 0 100%);
+    }
+
+    .offer-hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.5) hue-rotate(280deg);
+      transition: filter 0.3s, transform 0.3s;
+    }
+
+    .offer-hero-img:hover img {
+      filter: brightness(0.7) hue-rotate(280deg);
+      transform: scale(1.04);
+    }
+
+    .offer-boxes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 0 20px;
+      margin-bottom: 24px;
+    }
+
+    .offer-box {
+      background: rgba(190, 62, 153, 0.12);
+      border: 1px solid rgba(190, 62, 153, 0.3);
+      padding: 18px 14px;
+      text-align: center;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s, border-color 0.3s;
+    }
+
+    .offer-box:hover {
+      background: rgba(190, 62, 153, 0.25);
+      transform: translateY(-4px);
+      border-color: var(--pink);
+    }
+
+    .offer-box .offer-icon {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .offer-box h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .offer-box p {
+      font-size: 0.9rem;
+      color: var(--light);
+      opacity: 0.75;
+      line-height: 1.4;
+    }
+
+    .offer-highlight {
+      margin: 0 20px;
+      background: linear-gradient(135deg, var(--pink), var(--dark-pink));
+      padding: 22px 20px;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+      text-align: center;
+    }
+
+    .offer-highlight h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .offer-highlight p {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.5;
+    }
+
+    .offer-highlight .big-price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--white);
+      display: block;
+      margin: 10px 0 4px;
+    }
+
+    .offer-highlight .old-price {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: line-through;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    /* ===== ORDER FORM ===== */
+    .order-section {
+      background: var(--white);
+      padding: 50px 20px;
+    }
+
+    .order-section .section-title {
+      color: var(--black);
+    }
+
+    .order-section .section-label {
+      color: var(--dark-pink);
+    }
+
+    .order-form {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--black);
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(0, 0, 0, 0.04);
+      border: 2px solid rgba(0, 0, 0, 0.1);
+      padding: 14px 16px;
+      font-family: 'Halant', serif;
+      font-size: 1.05rem;
+      color: var(--black);
+      outline: none;
+      transition: border-color 0.3s, background 0.3s;
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+      border-radius: 0;
+      appearance: none;
+      width: 100%;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--pink);
+      background: rgba(190, 62, 153, 0.04);
+    }
+
+    .qty-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .qty-option {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .qty-option input[type="radio"] {
+      display: none;
+    }
+
+    .qty-option label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 8px;
+      border: 2px solid rgba(0, 0, 0, 0.12);
+      background: white;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--black);
+      text-align: center;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+      transition: border-color 0.3s, background 0.3s, color 0.3s;
+      line-height: 1.4;
+    }
+
+    .qty-option input[type="radio"]:checked+label {
+      border-color: var(--pink);
+      background: var(--pink);
+      color: var(--white);
+    }
+
+    .qty-option label .qty-num {
+      font-size: 1.3rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .qty-option label .qty-price {
+      font-size: 0.85rem;
+      opacity: 0.75;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, var(--pink), var(--dark-pink));
+      color: var(--white);
+      padding: 20px 30px;
+      font-family: 'Halant', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%, 5% 50%);
+      letter-spacing: 1px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      transition: filter 0.3s, transform 0.2s;
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    .submit-btn:hover {
+      filter: brightness(1.15);
+    }
+
+    .submit-btn:active {
+      transform: scale(0.97);
+    }
+
+    .submit-btn.loading {
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .submit-btn .btn-loader {
+      display: none;
+      width: 22px;
+      height: 22px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto;
+    }
+
+    .submit-btn.loading .btn-text {
+      display: none;
+    }
+
+    .submit-btn.loading .btn-loader {
+      display: block;
+    }
+
+    .order-trust {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #444;
+    }
+
+    .trust-badge span:first-child {
+      font-size: 1.2rem;
+    }
+
+    /* ===== REVIEWS ===== */
+    .review-section {
+      background: var(--black);
+      padding: 50px 0;
+    }
+
+    .review-section .section-title {
+      color: var(--white);
+    }
+
+    .review-section .section-label {
+      color: var(--pink);
+    }
+
+    .review-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .review-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(190, 62, 153, 0.2);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.3s, transform 0.3s;
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    }
+
+    .review-card:hover {
+      border-color: var(--pink);
+      transform: scale(1.02);
+    }
+
+    .review-card-header {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      padding: 16px 16px 0;
+    }
+
+    .reviewer-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 0;
+      overflow: hidden;
+      flex-shrink: 0;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      background: var(--dark-pink);
+      transition: clip-path 0.4s;
+    }
+
+    .review-card:hover .reviewer-img {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .reviewer-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .reviewer-info {
+      flex: 1;
+    }
+
+    .reviewer-info h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .stars {
+      color: #ffd700;
+      font-size: 1.1rem;
+      margin: 2px 0;
+    }
+
+    .reviewer-tag {
+      font-size: 0.8rem;
+      color: var(--pink);
+      font-weight: 600;
+    }
+
+    .review-result-img {
+      width: 100%;
+      height: 140px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+
+    .review-result-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.8) saturate(0.7) hue-rotate(280deg);
+      transition: filter 0.4s, transform 0.4s;
+    }
+
+    .review-card:hover .review-result-img img {
+      filter: brightness(1) saturate(1) hue-rotate(280deg);
+      transform: scale(1.04);
+    }
+
+    .review-text {
+      padding: 16px;
+      font-size: 1rem;
+      color: var(--light);
+      opacity: 0.85;
+      line-height: 1.7;
+      font-style: italic;
+      border-top: 1px solid rgba(190, 62, 153, 0.15);
+    }
+
+    .review-note {
+      text-align: center;
+      padding: 0 20px;
+      font-size: 0.9rem;
+      color: var(--light);
+      opacity: 0.5;
+      font-style: italic;
+    }
+
+    /* ===== FAQ ===== */
+    .faq-section {
+      background: var(--white);
+      padding: 50px 20px;
+    }
+
+    .faq-section .section-title {
+      color: var(--black);
+    }
+
+    .faq-section .section-label {
+      color: var(--dark-pink);
+    }
+
+    .faq-list {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      padding: 18px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: color 0.3s;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--black);
+      user-select: none;
+    }
+
+    .faq-q:hover {
+      color: var(--pink);
+    }
+
+    .faq-q .faq-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--pink), var(--dark-pink));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 700;
+      clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+      flex-shrink: 0;
+      transition: transform 0.3s;
+    }
+
+    .faq-item.open .faq-q .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+      font-size: 1rem;
+      color: #444;
+      line-height: 1.7;
+      padding: 0;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 200px;
+      padding-bottom: 18px;
+    }
+
+    /* ===== DISCLAIMER ===== */
+    .disclaimer-section {
+      background: var(--black);
+      padding: 40px 20px;
+      border-top: 1px solid rgba(190, 62, 153, 0.2);
+    }
+
+    .disclaimer-section p {
+      font-size: 0.9rem;
+      color: var(--light);
+      opacity: 0.5;
+      line-height: 1.8;
+      text-align: center;
+    }
+
+    .disclaimer-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--pink);
+      text-align: center;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ===== FINAL CTA ===== */
+    .final-cta {
+      position: fixed;
+      bottom: 0;
+      background: linear-gradient(135deg, var(--dark-pink), var(--pink));
+      width: 450px;
+      padding: 16px 20px;
+      z-index: 50;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      box-shadow: 0 -8px 30px rgba(190, 62, 153, 0.5);
+    }
+
+    .final-cta-text {
+      flex: 1;
+    }
+
+    .final-cta-text p {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .final-cta-text strong {
+      font-size: 1.1rem;
+      color: var(--white);
+      display: block;
+    }
+
+    .final-cta-btn {
+      background: var(--white);
+      color: var(--dark-pink);
+      padding: 12px 22px;
+      font-family: 'Halant', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%, 5% 50%);
+      white-space: nowrap;
+      transition: background 0.3s, color 0.3s, transform 0.2s;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .final-cta-btn:hover {
+      background: var(--light);
+      transform: scale(1.04);
+    }
+
+    .final-cta-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
 </head>
+
 <body>
 
-<div class="page-wrap">
+  <div class="page-wrap">
 
-  <!-- TICKER -->
-  <div class="ticker-wrap">
-    <div class="ticker-inner">
-      <span>FREE DELIVERY</span>
-      <span>FREE DIET CHART</span>
-      <span>CASH ON DELIVERY</span>
-      <span>AYURVEDIC FORMULA</span>
-      <span>GMP CERTIFIED</span>
-      <span>FREE DELIVERY</span>
-      <span>FREE DIET CHART</span>
-      <span>CASH ON DELIVERY</span>
-      <span>AYURVEDIC FORMULA</span>
-      <span>GMP CERTIFIED</span>
-    </div>
-  </div>
-
-  <!-- ===== HERO ===== -->
-  <section class="hero">
-    <div class="hero-badge">🌿 Ayurvedic Formula</div>
-    <h1 class="hero-headline">
-      શું તમારું <span class="highlight">Motapa</span> ધીમે ધીમે વધી રહ્યું છે?
-    </h1>
-    <p class="hero-sub">
-      પેટ બહાર નીકળતું જાય છે, શરીર ભારે લાગે છે અને energy દરરોજ ઓછી થતી જાય છે? આ fatty body અને fatty organs ની શરૂઆત હોઈ શકે છે...
-    </p>
-    <div class="hero-product-wrap">
-      <div class="glow-ring"></div>
-      <img src="./Image/Product.png" alt="Slimax Product" onerror="this.style.background='linear-gradient(135deg,#86175a,#be3e99)';this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22260%22 height=%22280%22><rect width=%22260%22 height=%22280%22 fill=%22%2386175a%22 rx=%2220%22/><text x=%22130%22 y=%22140%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22 dy=%220.35em%22>SLIMAX</text></svg>'">
-    </div>
-    <a href="#order" class="hero-cta" id="heroCta">
-      👉 આજથી Transformation શરૂ કરો
-    </a>
-  </section>
-
-  <!-- ===== PAIN SECTION ===== -->
-  <section class="pain-section reveal">
-    <p class="section-label">— Pain Points —</p>
-    <h2 class="section-title">શું આ સમસ્યાઓ<br>તમને પણ છે?</h2>
-
-    <div class="pain-grid">
-      <div class="pain-item">
-        <div class="pain-img-side">
-          <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=400&q=80" alt="Tired morning">
-        </div>
-        <div class="pain-text-side">
-          <span class="pain-icon">😴</span>
-          <p>સવારે ઊઠતા જ થાક અને ભારેપણું લાગવું</p>
-        </div>
-      </div>
-      <div class="pain-item">
-        <div class="pain-img-side">
-          <img src="https://images.unsplash.com/photo-1571019613914-85f342c6a11e?w=400&q=80" alt="Belly fat">
-        </div>
-        <div class="pain-text-side">
-          <span class="pain-icon">🫃</span>
-          <p>પેટ (Belly Fat) સતત વધ્યા કરે</p>
-        </div>
-      </div>
-      <div class="pain-item">
-        <div class="pain-img-side">
-          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Tight clothes">
-        </div>
-        <div class="pain-text-side">
-          <span class="pain-icon">👗</span>
-          <p>કપડાં ટાઈટ થવા લાગ્યા</p>
-        </div>
-      </div>
-      <div class="pain-item">
-        <div class="pain-img-side">
-          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Low confidence">
-        </div>
-        <div class="pain-text-side">
-          <span class="pain-icon">😞</span>
-          <p>Confidence ઓછું, Social life ઘટી ગઈ</p>
-        </div>
+    <!-- TICKER -->
+    <div class="ticker-wrap">
+      <div class="ticker-inner">
+        <span>FREE DELIVERY</span>
+        <span>FREE DIET CHART</span>
+        <span>CASH ON DELIVERY</span>
+        <span>AYURVEDIC FORMULA</span>
+        <span>GMP CERTIFIED</span>
+        <span>FREE DELIVERY</span>
+        <span>FREE DIET CHART</span>
+        <span>CASH ON DELIVERY</span>
+        <span>AYURVEDIC FORMULA</span>
+        <span>GMP CERTIFIED</span>
       </div>
     </div>
 
-    <div class="pain-message">
-      💡 "Motapa હવે માત્ર દેખાવનો મુદ્દો નથી — આ તમારી daily life ને અસર કરી રહ્યો છે"
-    </div>
-  </section>
-
-  <!-- ===== PROBLEM CAUSE ===== -->
-  <section class="problem-section reveal">
-    <p class="section-label">— Root Cause —</p>
-    <h2 class="section-title">અસલ સમસ્યા<br>શું છે?</h2>
-
-    <div class="cause-zigzag">
-      <div class="cause-card">
-        <div class="cause-card-inner">
-          <div class="cause-img">
-            <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=400&q=80" alt="Metabolism">
-          </div>
-          <div class="cause-content">
-            <div class="cause-num">01</div>
-            <div class="cause-title">Slow Metabolism</div>
-            <div class="cause-desc">શરીર ધીરે ધીરે fat burn કરે, energy ઓછી</div>
-          </div>
-        </div>
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="hero-badge">🌿 Ayurvedic Formula</div>
+      <h1 class="hero-headline">
+        શું તમારું <span class="highlight">Motapa</span> ધીમે ધીમે વધી રહ્યું છે?
+      </h1>
+      <p class="hero-sub">
+        પેટ બહાર નીકળતું જાય છે, શરીર ભારે લાગે છે અને energy દરરોજ ઓછી થતી જાય છે? આ fatty body અને fatty organs ની
+        શરૂઆત હોઈ શકે છે...
+      </p>
+      <div class="hero-product-wrap">
+        <div class="glow-ring"></div>
+        <img src="./Image/Product.png" alt="Slimax Product"
+          onerror="this.style.background='linear-gradient(135deg,#86175a,#be3e99)';this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22260%22 height=%22280%22><rect width=%22260%22 height=%22280%22 fill=%22%2386175a%22 rx=%2220%22/><text x=%22130%22 y=%22140%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22 dy=%220.35em%22>SLIMAX</text></svg>'">
       </div>
+      <a href="#order" class="hero-cta" id="heroCta">
+        👉 આજથી Transformation શરૂ કરો
+      </a>
+    </section>
 
-      <div class="cause-card">
-        <div class="cause-card-inner">
-          <div class="cause-img">
-            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400&q=80" alt="Fat accumulation">
-          </div>
-          <div class="cause-content">
-            <div class="cause-num">02</div>
-            <div class="cause-title">Fat Accumulation</div>
-            <div class="cause-desc">Organs ની આસપાસ fat જમા થવા લાગે</div>
-          </div>
-        </div>
-      </div>
+    <!-- ===== PAIN SECTION ===== -->
+    <section class="pain-section reveal">
+      <p class="section-label">— Pain Points —</p>
+      <h2 class="section-title">શું આ સમસ્યાઓ<br>તમને પણ છે?</h2>
 
-      <div class="cause-card">
-        <div class="cause-card-inner">
-          <div class="cause-img">
-            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=80" alt="Digestive">
+      <div class="pain-grid">
+        <div class="pain-item">
+          <div class="pain-img-side">
+            <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=400&q=80" alt="Tired morning">
           </div>
-          <div class="cause-content">
-            <div class="cause-num">03</div>
-            <div class="cause-title">Weak Digestion</div>
-            <div class="cause-desc">Nutrients absorb નથી, system ધીમું</div>
+          <div class="pain-text-side">
+            <span class="pain-icon">😴</span>
+            <p>સવારે ઊઠતા જ થાક અને ભારેપણું લાગવું</p>
           </div>
         </div>
-      </div>
-
-      <div class="cause-card">
-        <div class="cause-card-inner">
-          <div class="cause-img">
-            <img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71?w=400&q=80" alt="Toxins">
+        <div class="pain-item">
+          <div class="pain-img-side">
+            <img src="https://images.unsplash.com/photo-1571019613914-85f342c6a11e?w=400&q=80" alt="Belly fat">
           </div>
-          <div class="cause-content">
-            <div class="cause-num">04</div>
-            <div class="cause-title">Toxins (Ama) Buildup</div>
-            <div class="cause-desc">શરીરમાં ઝેર જમા, metabolism બ્લૉક</div>
+          <div class="pain-text-side">
+            <span class="pain-icon">🫃</span>
+            <p>પેટ (Belly Fat) સતત વધ્યા કરે</p>
           </div>
         </div>
-      </div>
-
-      <div class="cause-card">
-        <div class="cause-card-inner">
-          <div class="cause-img">
-            <img src="https://images.unsplash.com/photo-1551963831-b3b1ca40c98e?w=400&q=80" alt="Sedentary">
+        <div class="pain-item">
+          <div class="pain-img-side">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Tight clothes">
           </div>
-          <div class="cause-content">
-            <div class="cause-num">05</div>
-            <div class="cause-title">Sedentary Lifestyle</div>
-            <div class="cause-desc">Movement ઓછું, fat burning zero</div>
+          <div class="pain-text-side">
+            <span class="pain-icon">👗</span>
+            <p>કપડાં ટાઈટ થવા લાગ્યા</p>
           </div>
         </div>
-      </div>
-    </div>
-
-    <div class="cause-warning">
-      ⚠️ "જ્યારે body fat burn કરી શકતી નથી, ત્યારે <span>fat organs આસપાસ જમા</span> થવા લાગે છે"
-    </div>
-  </section>
-
-  <!-- ===== PRODUCT INTRO ===== -->
-  <section class="product-section reveal">
-    <p class="section-label">— Solution —</p>
-    <h2 class="section-title" style="color:var(--white)">SLIMAX<br><span style="color:var(--pink);font-size:1.1rem">Natural Ayurvedic Fat Management</span></h2>
-
-    <div class="product-hero-img">
-      <div class="product-hex-bg"></div>
-      <img src="./Image/Product.png" alt="Slimax" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22240%22><rect width=%22220%22 height=%22240%22 fill=%22%2386175a%22 rx=%2215%22/><text x=%22110%22 y=%22120%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2224%22 font-weight=%22bold%22 dy=%220.35em%22>SLIMAX</text></svg>'">
-    </div>
-
-    <div class="product-features">
-      <div class="feature-row">
-        <div class="feature-img">
-          <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=300&q=80" alt="Fat metabolism">
-        </div>
-        <div class="feature-text">
-          <h4>🔥 Fat Metabolism Support</h4>
-          <p>Fat breakdown process ને naturally support કરે</p>
-        </div>
-      </div>
-      <div class="feature-row">
-        <div class="feature-img">
-          <img src="https://images.unsplash.com/photo-1544991936-9464fa430086?w=300&q=80" alt="Digestive">
-        </div>
-        <div class="feature-text">
-          <h4>🌿 Digestive Activation</h4>
-          <p>Digestive system activate, nutrients better absorb</p>
-        </div>
-      </div>
-      <div class="feature-row">
-        <div class="feature-img">
-          <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=300&q=80" alt="Energy">
-        </div>
-        <div class="feature-text">
-          <h4>⚡ Energy Balance</h4>
-          <p>Body ભારેપણું ઓછું, daily energy better</p>
-        </div>
-      </div>
-      <div class="feature-row">
-        <div class="feature-img">
-          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&q=80" alt="Detox">
-        </div>
-        <div class="feature-text">
-          <h4>🧹 Detox Support</h4>
-          <p>Ama (toxins) ઘટાડવામાં સહાય, system clean</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== HOW IT WORKS ===== -->
-  <section class="how-section reveal">
-    <p class="section-label">— Mechanism —</p>
-    <h2 class="section-title">Slimax કેવી<br>રીતે કામ કરે?</h2>
-
-    <div class="mechanism-flow">
-      <div class="mech-step">
-        <div class="mech-num-wrap">
-          <div class="mech-num">1</div>
-        </div>
-        <div class="mech-content-wrap">
-          <div class="mech-img">
-            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400&q=80" alt="Metabolism support">
+        <div class="pain-item">
+          <div class="pain-img-side">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Low confidence">
           </div>
-          <div class="mech-text">
-            <h4>Metabolism Support</h4>
-            <p>Fat breakdown process ને support કરી body ને naturally slim બનાવે</p>
-          </div>
-        </div>
-      </div>
-      <div class="mech-step">
-        <div class="mech-num-wrap">
-          <div class="mech-num">2</div>
-        </div>
-        <div class="mech-content-wrap">
-          <div class="mech-img">
-            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400&q=80" alt="Digestive">
-          </div>
-          <div class="mech-text">
-            <h4>Digestive Activation</h4>
-            <p>Nutrients absorption સુધારે, digestive fire boost</p>
-          </div>
-        </div>
-      </div>
-      <div class="mech-step">
-        <div class="mech-num-wrap">
-          <div class="mech-num">3</div>
-        </div>
-        <div class="mech-content-wrap">
-          <div class="mech-img">
-            <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&q=80" alt="Detox">
-          </div>
-          <div class="mech-text">
-            <h4>Detox Support</h4>
-            <p>Ama (toxins) ઘટાડવામાં મદદ, organs clean</p>
-          </div>
-        </div>
-      </div>
-      <div class="mech-step">
-        <div class="mech-num-wrap">
-          <div class="mech-num">4</div>
-        </div>
-        <div class="mech-content-wrap">
-          <div class="mech-img">
-            <img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=400&q=80" alt="Energy">
-          </div>
-          <div class="mech-text">
-            <h4>Energy Balance</h4>
-            <p>Body heaviness ઓછું, energy level better</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== AYURVEDA ===== -->
-  <section class="ayur-section reveal">
-    <p class="section-label">— Ayurveda Says —</p>
-    <h2 class="section-title">Ayurvedic<br>Science શું કહે છે?</h2>
-
-    <div class="ayur-hero-img">
-      <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=500&q=80" alt="Ayurveda">
-      <div class="overlay-text">Motapa = <span>Kapha + Ama</span></div>
-    </div>
-
-    <div class="ayur-cards">
-      <div class="ayur-card">
-        <div class="card-img">
-          <img src="https://images.unsplash.com/photo-1611241440698-2a9bce25cc1c?w=300&q=80" alt="Kapha">
-        </div>
-        <div class="card-body">
-          <div class="card-title">Kapha Imbalance</div>
-          <div class="card-desc">Fat storage વધારે, body ભારી, sluggish</div>
-        </div>
-      </div>
-      <div class="ayur-card">
-        <div class="card-img">
-          <img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71?w=300&q=80" alt="Ama">
-        </div>
-        <div class="card-body">
-          <div class="card-title">Ama Buildup</div>
-          <div class="card-desc">Metabolism ધીમું, toxins block</div>
-        </div>
-      </div>
-      <div class="ayur-card">
-        <div class="card-img">
-          <img src="https://images.unsplash.com/photo-1516534775068-ba3e7458af70?w=300&q=80" alt="Balance">
-        </div>
-        <div class="card-body">
-          <div class="card-title">Slimax Solution</div>
-          <div class="card-desc">Kapha balance, Ama detox support</div>
-        </div>
-      </div>
-      <div class="ayur-card">
-        <div class="card-img">
-          <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=300&q=80" alt="Natural">
-        </div>
-        <div class="card-body">
-          <div class="card-title">100% Natural</div>
-          <div class="card-desc">Pure Ayurvedic herbs, no chemicals</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== COMPARISON ===== -->
-  <section class="compare-section reveal">
-    <p class="section-label">— Comparison —</p>
-    <h2 class="section-title">Slimax vs<br>Normal Approach</h2>
-
-    <table class="compare-table">
-      <thead>
-        <tr>
-          <th>પ્રકાર</th>
-          <th>Normal</th>
-          <th>SLIMAX</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr class="compare-row">
-          <td>Diet</td>
-          <td class="bad">Crash dieting</td>
-          <td>Natural support</td>
-        </tr>
-        <tr class="compare-row">
-          <td>Result</td>
-          <td class="bad">Temporary</td>
-          <td>Sustainable</td>
-        </tr>
-        <tr class="compare-row">
-          <td>Energy</td>
-          <td class="bad">Weakness</td>
-          <td>Energy boost</td>
-        </tr>
-        <tr class="compare-row">
-          <td>Routine</td>
-          <td class="bad">Difficult</td>
-          <td>Easy daily use</td>
-        </tr>
-        <tr class="compare-row">
-          <td>Side Effects</td>
-          <td class="bad">Chemical risk</td>
-          <td>Ayurvedic safe</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
-
-  <!-- ===== INGREDIENTS ===== -->
-  <section class="ingredient-section reveal">
-    <p class="section-label">— Key Ingredients —</p>
-    <h2 class="section-title" style="color:var(--white)">શ્રેષ્ઠ Ayurvedic<br>Ingredients</h2>
-
-    <div class="ing-scroll">
-      <div class="ing-row">
-        <div class="ing-img">
-          <img src="https://images.unsplash.com/photo-1571019613914-85f342c6a11e?w=300&q=80" alt="Herbal">
-        </div>
-        <div class="ing-text">
-          <h4>🌿 Herbal Fat Boosters</h4>
-          <p>Fat metabolism naturally boost કરતા powerful herbs — body ને fat burn mode માં લઈ જાય</p>
-        </div>
-      </div>
-      <div class="ing-row">
-        <div class="ing-img">
-          <img src="https://images.unsplash.com/photo-1510471040976-3ded7df2c2f0?w=300&q=80" alt="Digestive herbs">
-        </div>
-        <div class="ing-text">
-          <h4>🔥 Digestive Support Herbs</h4>
-          <p>Agni (digestive fire) ઉત્પ્રેરક herbs — nutrients absorption ને optimize કરે</p>
-        </div>
-      </div>
-      <div class="ing-row">
-        <div class="ing-img">
-          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=300&q=80" alt="Detox">
-        </div>
-        <div class="ing-text">
-          <h4>✨ Natural Detoxifiers</h4>
-          <p>Ama (toxins) ઘટાડતા natural elements — organs ને clean અને healthy રાખે</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== HOW TO USE ===== -->
-  <section class="howuse-section reveal">
-    <p class="section-label" style="color:rgba(255,255,255,0.6)">— Usage —</p>
-    <h2 class="section-title">Slimax કઈ<br>રીતે વાપરવું?</h2>
-
-    <div class="howuse-hero-img">
-      <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=500&q=80" alt="How to use">
-    </div>
-
-    <div class="use-steps">
-      <div class="use-step">
-        <div class="step-img">
-          <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=300&q=80" alt="Step 1">
-        </div>
-        <div class="step-text">
-          <span class="step-num">Step 01</span>
-          <h4>દૈનિક 1–2 વખત</h4>
-          <p>As directed by the packaging — doctor suggest</p>
-        </div>
-      </div>
-      <div class="use-step">
-        <div class="step-img">
-          <img src="https://images.unsplash.com/photo-1505253758473-96b7015fcd40?w=300&q=80" alt="Regular use">
-        </div>
-        <div class="step-text">
-          <span class="step-num">Step 02</span>
-          <h4>Regular Use</h4>
-          <p>Consistent use = Better results. Miss ન કરો</p>
-        </div>
-      </div>
-      <div class="use-step">
-        <div class="step-img">
-          <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=300&q=80" alt="Diet">
-        </div>
-        <div class="step-text">
-          <span class="step-num">Step 03</span>
-          <h4>Proper Diet & Lifestyle</h4>
-          <p>Best results માટે healthy diet + movement જરૂરી</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== BEFORE / AFTER ===== -->
-  <section class="ba-section reveal">
-    <p class="section-label">— Transformation —</p>
-    <h2 class="section-title" style="color:var(--white);padding:0 20px 10px">Before & After<br>Results</h2>
-
-    <div class="ba-container" id="baContainer">
-      <div class="ba-before">
-        <img src="https://images.unsplash.com/photo-1571019613914-85f342c6a11e?w=450&q=80" alt="Before">
-        <div class="ba-label before">BEFORE</div>
-      </div>
-      <div class="ba-after" id="baAfter">
-        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=450&q=80" alt="After">
-        <div class="ba-label after">AFTER</div>
-      </div>
-      <div class="ba-divider" id="baDivider"></div>
-      <div class="ba-handle" id="baHandle">⇔</div>
-    </div>
-
-    <div class="ba-points">
-      <div class="ba-point">
-        <div class="ba-point-img">
-          <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=300&q=80" alt="Energy">
-        </div>
-        <div class="ba-point-text"><p>Energy Level વધ્યું</p></div>
-      </div>
-      <div class="ba-point">
-        <div class="ba-point-img">
-          <img src="https://images.unsplash.com/photo-1535914254981-b5012eebbd15?w=300&q=80" alt="Body light">
-        </div>
-        <div class="ba-point-text"><p>Body Light Feel</p></div>
-      </div>
-      <div class="ba-point">
-        <div class="ba-point-img">
-          <img src="https://images.unsplash.com/photo-1483721310020-03333e577078?w=300&q=80" alt="Belly">
-        </div>
-        <div class="ba-point-text"><p>Belly Fat Reduce</p></div>
-      </div>
-      <div class="ba-point">
-        <div class="ba-point-img">
-          <img src="https://images.unsplash.com/photo-1589156215223-8f7f2de5c6f1?w=300&q=80" alt="Confidence">
-        </div>
-        <div class="ba-point-text"><p>Confidence Boost</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== CERTIFIED ===== -->
-  <section class="cert-section reveal">
-    <p class="section-label">— Trust —</p>
-    <h2 class="section-title">Certified &<br>Trusted Formula</h2>
-
-    <div class="cert-grid">
-      <div class="cert-item">
-        <div class="cert-img">
-          <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=300&q=80" alt="GMP">
-        </div>
-        <div class="cert-body">
-          <div class="cert-badge">GMP</div>
-          <h4>GMP Certified</h4>
-          <p>Good Manufacturing Practice — Quality guaranteed production</p>
-        </div>
-      </div>
-      <div class="cert-item">
-        <div class="cert-img">
-          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=300&q=80" alt="FSSAI">
-        </div>
-        <div class="cert-body">
-          <div class="cert-badge">FSSAI</div>
-          <h4>FSSAI Approved</h4>
-          <p>Government certified food safety standards met</p>
-        </div>
-      </div>
-      <div class="cert-item">
-        <div class="cert-img">
-          <img src="https://images.unsplash.com/photo-1544991936-9464fa430086?w=300&q=80" alt="Ayurvedic">
-        </div>
-        <div class="cert-body">
-          <div class="cert-badge">AYURVEDIC</div>
-          <h4>Quality-Tested Formula</h4>
-          <p>સાવચેતીથી tested Ayurvedic ingredients</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== OFFER ===== -->
-  <section class="offer-section reveal">
-    <p class="section-label">— Limited Offer —</p>
-    <h2 class="section-title">🔥 Special Offer<br>આજ માટે જ!</h2>
-
-    <div class="offer-hero-img">
-      <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=500&q=80" alt="Offer">
-    </div>
-
-    <div class="offer-boxes">
-      <div class="offer-box">
-        <span class="offer-icon">🚚</span>
-        <h4>FREE Delivery</h4>
-        <p>India ભર માં Free Home Delivery</p>
-      </div>
-      <div class="offer-box">
-        <span class="offer-icon">📋</span>
-        <h4>FREE Diet Chart</h4>
-        <p>Expert-designed Gujarati diet plan</p>
-      </div>
-      <div class="offer-box">
-        <span class="offer-icon">💵</span>
-        <h4>Cash on Delivery</h4>
-        <p>COD Available — Pay when received</p>
-      </div>
-      <div class="offer-box">
-        <span class="offer-icon">🎁</span>
-        <h4>Combo Pack</h4>
-        <p>Buy more, save more offers</p>
-      </div>
-    </div>
-
-    <div class="offer-highlight">
-      <h3>⚡ Limited Stock Available!</h3>
-      <span class="old-price">₹999</span>
-      <span class="big-price">Special Price!</span>
-      <p>આ offer limited time માટે — હવે order કરો</p>
-    </div>
-  </section>
-
-  <!-- ===== ORDER FORM ===== -->
-  <section class="order-section" id="order">
-    <p class="section-label">— Order Now —</p>
-    <h2 class="section-title">Transformation<br>શરૂ કરો!</h2>
-
-    <form class="order-form" id="orderForm" onsubmit="submitOrder(event)">
-      <div class="form-group">
-        <label>👤 તમારું નામ</label>
-        <input type="text" placeholder="Full Name લખો" required>
-      </div>
-      <div class="form-group">
-        <label>📞 ફોન નંબર</label>
-        <input type="tel" placeholder="10-digit mobile number" maxlength="10" required>
-      </div>
-      <div class="form-group">
-        <label>🏠 સરનામું</label>
-        <textarea placeholder="Full address, City, State, Pincode" rows="3" required style="resize:none;font-family:inherit;font-size:1.05rem;padding:14px 16px;border:2px solid rgba(0,0,0,0.1);outline:none;background:rgba(0,0,0,0.04);width:100%;transition:border-color 0.3s;clip-path:polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);"></textarea>
-      </div>
-      <div class="form-group">
-        <label>📦 Quantity પસંદ કરો</label>
-        <div class="qty-row">
-          <div class="qty-option">
-            <input type="radio" name="qty" id="q1" value="1">
-            <label for="q1">
-              <span class="qty-num">1</span>
-              <span class="qty-price">Bottle</span>
-            </label>
-          </div>
-          <div class="qty-option">
-            <input type="radio" name="qty" id="q2" value="2" checked>
-            <label for="q2">
-              <span class="qty-num">2</span>
-              <span class="qty-price">Best Value</span>
-            </label>
-          </div>
-          <div class="qty-option">
-            <input type="radio" name="qty" id="q3" value="3">
-            <label for="q3">
-              <span class="qty-num">3</span>
-              <span class="qty-price">Max Save</span>
-            </label>
+          <div class="pain-text-side">
+            <span class="pain-icon">😞</span>
+            <p>Confidence ઓછું, Social life ઘટી ગઈ</p>
           </div>
         </div>
       </div>
 
-      <button type="submit" class="submit-btn" id="submitBtn">
-        <span class="btn-text">🛒 Order Now — FREE Delivery + COD</span>
-        <span class="btn-loader"></span>
+      <div class="pain-message">
+        💡 "Motapa હવે માત્ર દેખાવનો મુદ્દો નથી — આ તમારી daily life ને અસર કરી રહ્યો છે"
+      </div>
+    </section>
+
+    <!-- ===== PROBLEM CAUSE ===== -->
+    <section class="problem-section reveal">
+      <p class="section-label">— Root Cause —</p>
+      <h2 class="section-title">અસલ સમસ્યા<br>શું છે?</h2>
+
+      <div class="cause-zigzag">
+        <div class="cause-card">
+          <div class="cause-card-inner">
+            <div class="cause-img">
+              <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=400&q=80" alt="Metabolism">
+            </div>
+            <div class="cause-content">
+              <div class="cause-num">01</div>
+              <div class="cause-title">Slow Metabolism</div>
+              <div class="cause-desc">શરીર ધીરે ધીરે fat burn કરે, energy ઓછી</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cause-card">
+          <div class="cause-card-inner">
+            <div class="cause-img">
+              <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400&q=80" alt="Fat accumulation">
+            </div>
+            <div class="cause-content">
+              <div class="cause-num">02</div>
+              <div class="cause-title">Fat Accumulation</div>
+              <div class="cause-desc">Organs ની આસપાસ fat જમા થવા લાગે</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cause-card">
+          <div class="cause-card-inner">
+            <div class="cause-img">
+              <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=80" alt="Digestive">
+            </div>
+            <div class="cause-content">
+              <div class="cause-num">03</div>
+              <div class="cause-title">Weak Digestion</div>
+              <div class="cause-desc">Nutrients absorb નથી, system ધીમું</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cause-card">
+          <div class="cause-card-inner">
+            <div class="cause-img">
+              <img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71?w=400&q=80" alt="Toxins">
+            </div>
+            <div class="cause-content">
+              <div class="cause-num">04</div>
+              <div class="cause-title">Toxins (Ama) Buildup</div>
+              <div class="cause-desc">શરીરમાં ઝેર જમા, metabolism બ્લૉક</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cause-card">
+          <div class="cause-card-inner">
+            <div class="cause-img">
+              <img src="https://images.unsplash.com/photo-1551963831-b3b1ca40c98e?w=400&q=80" alt="Sedentary">
+            </div>
+            <div class="cause-content">
+              <div class="cause-num">05</div>
+              <div class="cause-title">Sedentary Lifestyle</div>
+              <div class="cause-desc">Movement ઓછું, fat burning zero</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cause-warning">
+        ⚠️ "જ્યારે body fat burn કરી શકતી નથી, ત્યારે <span>fat organs આસપાસ જમા</span> થવા લાગે છે"
+      </div>
+    </section>
+
+    <!-- ===== PRODUCT INTRO ===== -->
+    <section class="product-section reveal">
+      <p class="section-label">— Solution —</p>
+      <h2 class="section-title" style="color:var(--white)">SLIMAX<br><span
+          style="color:var(--pink);font-size:1.1rem">Natural Ayurvedic Fat Management</span></h2>
+
+      <div class="product-hero-img">
+        <div class="product-hex-bg"></div>
+        <img src="./Image/Product.png" alt="Slimax"
+          onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22240%22><rect width=%22220%22 height=%22240%22 fill=%22%2386175a%22 rx=%2215%22/><text x=%22110%22 y=%22120%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2224%22 font-weight=%22bold%22 dy=%220.35em%22>SLIMAX</text></svg>'">
+      </div>
+
+      <div class="product-features">
+        <div class="feature-row">
+          <div class="feature-img">
+            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=300&q=80" alt="Fat metabolism">
+          </div>
+          <div class="feature-text">
+            <h4>🔥 Fat Metabolism Support</h4>
+            <p>Fat breakdown process ને naturally support કરે</p>
+          </div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-img">
+            <img src="https://images.unsplash.com/photo-1544991936-9464fa430086?w=300&q=80" alt="Digestive">
+          </div>
+          <div class="feature-text">
+            <h4>🌿 Digestive Activation</h4>
+            <p>Digestive system activate, nutrients better absorb</p>
+          </div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-img">
+            <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=300&q=80" alt="Energy">
+          </div>
+          <div class="feature-text">
+            <h4>⚡ Energy Balance</h4>
+            <p>Body ભારેપણું ઓછું, daily energy better</p>
+          </div>
+        </div>
+        <div class="feature-row">
+          <div class="feature-img">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&q=80" alt="Detox">
+          </div>
+          <div class="feature-text">
+            <h4>🧹 Detox Support</h4>
+            <p>Ama (toxins) ઘટાડવામાં સહાય, system clean</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="how-section reveal">
+      <p class="section-label">— Mechanism —</p>
+      <h2 class="section-title">Slimax કેવી<br>રીતે કામ કરે?</h2>
+
+      <div class="mechanism-flow">
+        <div class="mech-step">
+          <div class="mech-num-wrap">
+            <div class="mech-num">1</div>
+          </div>
+          <div class="mech-content-wrap">
+            <div class="mech-img">
+              <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400&q=80"
+                alt="Metabolism support">
+            </div>
+            <div class="mech-text">
+              <h4>Metabolism Support</h4>
+              <p>Fat breakdown process ને support કરી body ને naturally slim બનાવે</p>
+            </div>
+          </div>
+        </div>
+        <div class="mech-step">
+          <div class="mech-num-wrap">
+            <div class="mech-num">2</div>
+          </div>
+          <div class="mech-content-wrap">
+            <div class="mech-img">
+              <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400&q=80" alt="Digestive">
+            </div>
+            <div class="mech-text">
+              <h4>Digestive Activation</h4>
+              <p>Nutrients absorption સુધારે, digestive fire boost</p>
+            </div>
+          </div>
+        </div>
+        <div class="mech-step">
+          <div class="mech-num-wrap">
+            <div class="mech-num">3</div>
+          </div>
+          <div class="mech-content-wrap">
+            <div class="mech-img">
+              <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&q=80" alt="Detox">
+            </div>
+            <div class="mech-text">
+              <h4>Detox Support</h4>
+              <p>Ama (toxins) ઘટાડવામાં મદદ, organs clean</p>
+            </div>
+          </div>
+        </div>
+        <div class="mech-step">
+          <div class="mech-num-wrap">
+            <div class="mech-num">4</div>
+          </div>
+          <div class="mech-content-wrap">
+            <div class="mech-img">
+              <img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=400&q=80" alt="Energy">
+            </div>
+            <div class="mech-text">
+              <h4>Energy Balance</h4>
+              <p>Body heaviness ઓછું, energy level better</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AYURVEDA ===== -->
+    <section class="ayur-section reveal">
+      <p class="section-label">— Ayurveda Says —</p>
+      <h2 class="section-title">Ayurvedic<br>Science શું કહે છે?</h2>
+
+      <div class="ayur-hero-img">
+        <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=500&q=80" alt="Ayurveda">
+        <div class="overlay-text">Motapa = <span>Kapha + Ama</span></div>
+      </div>
+
+      <div class="ayur-cards">
+        <div class="ayur-card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1611241440698-2a9bce25cc1c?w=300&q=80" alt="Kapha">
+          </div>
+          <div class="card-body">
+            <div class="card-title">Kapha Imbalance</div>
+            <div class="card-desc">Fat storage વધારે, body ભારી, sluggish</div>
+          </div>
+        </div>
+        <div class="ayur-card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71?w=300&q=80" alt="Ama">
+          </div>
+          <div class="card-body">
+            <div class="card-title">Ama Buildup</div>
+            <div class="card-desc">Metabolism ધીમું, toxins block</div>
+          </div>
+        </div>
+        <div class="ayur-card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1516534775068-ba3e7458af70?w=300&q=80" alt="Balance">
+          </div>
+          <div class="card-body">
+            <div class="card-title">Slimax Solution</div>
+            <div class="card-desc">Kapha balance, Ama detox support</div>
+          </div>
+        </div>
+        <div class="ayur-card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=300&q=80" alt="Natural">
+          </div>
+          <div class="card-body">
+            <div class="card-title">100% Natural</div>
+            <div class="card-desc">Pure Ayurvedic herbs, no chemicals</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COMPARISON ===== -->
+    <section class="compare-section reveal">
+      <p class="section-label">— Comparison —</p>
+      <h2 class="section-title">Slimax vs<br>Normal Approach</h2>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>પ્રકાર</th>
+            <th>Normal</th>
+            <th>SLIMAX</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="compare-row">
+            <td>Diet</td>
+            <td class="bad">Crash dieting</td>
+            <td>Natural support</td>
+          </tr>
+          <tr class="compare-row">
+            <td>Result</td>
+            <td class="bad">Temporary</td>
+            <td>Sustainable</td>
+          </tr>
+          <tr class="compare-row">
+            <td>Energy</td>
+            <td class="bad">Weakness</td>
+            <td>Energy boost</td>
+          </tr>
+          <tr class="compare-row">
+            <td>Routine</td>
+            <td class="bad">Difficult</td>
+            <td>Easy daily use</td>
+          </tr>
+          <tr class="compare-row">
+            <td>Side Effects</td>
+            <td class="bad">Chemical risk</td>
+            <td>Ayurvedic safe</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===== INGREDIENTS ===== -->
+    <section class="ingredient-section reveal">
+      <p class="section-label">— Key Ingredients —</p>
+      <h2 class="section-title" style="color:var(--white)">શ્રેષ્ઠ Ayurvedic<br>Ingredients</h2>
+
+      <div class="ing-scroll">
+        <div class="ing-row">
+          <div class="ing-img">
+            <img src="https://images.unsplash.com/photo-1571019613914-85f342c6a11e?w=300&q=80" alt="Herbal">
+          </div>
+          <div class="ing-text">
+            <h4>🌿 Herbal Fat Boosters</h4>
+            <p>Fat metabolism naturally boost કરતા powerful herbs — body ને fat burn mode માં લઈ જાય</p>
+          </div>
+        </div>
+        <div class="ing-row">
+          <div class="ing-img">
+            <img src="https://images.unsplash.com/photo-1510471040976-3ded7df2c2f0?w=300&q=80" alt="Digestive herbs">
+          </div>
+          <div class="ing-text">
+            <h4>🔥 Digestive Support Herbs</h4>
+            <p>Agni (digestive fire) ઉત્પ્રેરક herbs — nutrients absorption ને optimize કરે</p>
+          </div>
+        </div>
+        <div class="ing-row">
+          <div class="ing-img">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=300&q=80" alt="Detox">
+          </div>
+          <div class="ing-text">
+            <h4>✨ Natural Detoxifiers</h4>
+            <p>Ama (toxins) ઘટાડતા natural elements — organs ને clean અને healthy રાખે</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HOW TO USE ===== -->
+    <section class="howuse-section reveal">
+      <p class="section-label" style="color:rgba(255,255,255,0.6)">— Usage —</p>
+      <h2 class="section-title">Slimax કઈ<br>રીતે વાપરવું?</h2>
+
+      <div class="howuse-hero-img">
+        <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=500&q=80" alt="How to use">
+      </div>
+
+      <div class="use-steps">
+        <div class="use-step">
+          <div class="step-img">
+            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=300&q=80" alt="Step 1">
+          </div>
+          <div class="step-text">
+            <span class="step-num">Step 01</span>
+            <h4>દૈનિક 1–2 વખત</h4>
+            <p>As directed by the packaging — doctor suggest</p>
+          </div>
+        </div>
+        <div class="use-step">
+          <div class="step-img">
+            <img src="https://images.unsplash.com/photo-1505253758473-96b7015fcd40?w=300&q=80" alt="Regular use">
+          </div>
+          <div class="step-text">
+            <span class="step-num">Step 02</span>
+            <h4>Regular Use</h4>
+            <p>Consistent use = Better results. Miss ન કરો</p>
+          </div>
+        </div>
+        <div class="use-step">
+          <div class="step-img">
+            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=300&q=80" alt="Diet">
+          </div>
+          <div class="step-text">
+            <span class="step-num">Step 03</span>
+            <h4>Proper Diet & Lifestyle</h4>
+            <p>Best results માટે healthy diet + movement જરૂરી</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BEFORE / AFTER ===== -->
+    <section class="ba-section reveal">
+      <p class="section-label">— Transformation —</p>
+      <h2 class="section-title" style="color:var(--white);padding:0 20px 10px">Before & After<br>Results</h2>
+
+      <div class="ba-container" id="baContainer">
+        <div class="ba-before">
+          <img src="https://images.unsplash.com/photo-1571019613914-85f342c6a11e?w=450&q=80" alt="Before">
+          <div class="ba-label before">BEFORE</div>
+        </div>
+        <div class="ba-after" id="baAfter">
+          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=450&q=80" alt="After">
+          <div class="ba-label after">AFTER</div>
+        </div>
+        <div class="ba-divider" id="baDivider"></div>
+        <div class="ba-handle" id="baHandle">⇔</div>
+      </div>
+
+      <div class="ba-points">
+        <div class="ba-point">
+          <div class="ba-point-img">
+            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=300&q=80" alt="Energy">
+          </div>
+          <div class="ba-point-text">
+            <p>Energy Level વધ્યું</p>
+          </div>
+        </div>
+        <div class="ba-point">
+          <div class="ba-point-img">
+            <img src="https://images.unsplash.com/photo-1535914254981-b5012eebbd15?w=300&q=80" alt="Body light">
+          </div>
+          <div class="ba-point-text">
+            <p>Body Light Feel</p>
+          </div>
+        </div>
+        <div class="ba-point">
+          <div class="ba-point-img">
+            <img src="https://images.unsplash.com/photo-1483721310020-03333e577078?w=300&q=80" alt="Belly">
+          </div>
+          <div class="ba-point-text">
+            <p>Belly Fat Reduce</p>
+          </div>
+        </div>
+        <div class="ba-point">
+          <div class="ba-point-img">
+            <img src="https://images.unsplash.com/photo-1589156215223-8f7f2de5c6f1?w=300&q=80" alt="Confidence">
+          </div>
+          <div class="ba-point-text">
+            <p>Confidence Boost</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CERTIFIED ===== -->
+    <section class="cert-section reveal">
+      <p class="section-label">— Trust —</p>
+      <h2 class="section-title">Certified &<br>Trusted Formula</h2>
+
+      <div class="cert-grid">
+        <div class="cert-item">
+          <div class="cert-img">
+            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=300&q=80" alt="GMP">
+          </div>
+          <div class="cert-body">
+            <div class="cert-badge">GMP</div>
+            <h4>GMP Certified</h4>
+            <p>Good Manufacturing Practice — Quality guaranteed production</p>
+          </div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-img">
+            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=300&q=80" alt="FSSAI">
+          </div>
+          <div class="cert-body">
+            <div class="cert-badge">FSSAI</div>
+            <h4>FSSAI Approved</h4>
+            <p>Government certified food safety standards met</p>
+          </div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-img">
+            <img src="https://images.unsplash.com/photo-1544991936-9464fa430086?w=300&q=80" alt="Ayurvedic">
+          </div>
+          <div class="cert-body">
+            <div class="cert-badge">AYURVEDIC</div>
+            <h4>Quality-Tested Formula</h4>
+            <p>સાવચેતીથી tested Ayurvedic ingredients</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OFFER ===== -->
+    <section class="offer-section reveal">
+      <p class="section-label">— Limited Offer —</p>
+      <h2 class="section-title">🔥 Special Offer<br>આજ માટે જ!</h2>
+
+      <div class="offer-hero-img">
+        <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=500&q=80" alt="Offer">
+      </div>
+
+      <div class="offer-boxes">
+        <div class="offer-box">
+          <span class="offer-icon">🚚</span>
+          <h4>FREE Delivery</h4>
+          <p>India ભર માં Free Home Delivery</p>
+        </div>
+        <div class="offer-box">
+          <span class="offer-icon">📋</span>
+          <h4>FREE Diet Chart</h4>
+          <p>Expert-designed Gujarati diet plan</p>
+        </div>
+        <div class="offer-box">
+          <span class="offer-icon">💵</span>
+          <h4>Cash on Delivery</h4>
+          <p>COD Available — Pay when received</p>
+        </div>
+        <div class="offer-box">
+          <span class="offer-icon">🎁</span>
+          <h4>Combo Pack</h4>
+          <p>Buy more, save more offers</p>
+        </div>
+      </div>
+
+      <div class="offer-highlight">
+        <h3>⚡ Limited Stock Available!</h3>
+        <span class="old-price">₹999</span>
+        <span class="big-price">Special Price!</span>
+        <p>આ offer limited time માટે — હવે order કરો</p>
+      </div>
+    </section>
+
+    <!-- ===== ORDER FORM ===== -->
+    <section class="order-section" id="order">
+      <p class="section-label">— Order Now —</p>
+      <h2 class="section-title">Transformation<br>શરૂ કરો!</h2>
+
+      <form class="order-form" id="orderForm" onsubmit="submitOrder(event)">
+        <div class="form-group">
+          <label>👤 તમારું નામ</label>
+          <input type="text" placeholder="Full Name લખો" required>
+        </div>
+        <div class="form-group">
+          <label>📞 ફોન નંબર</label>
+          <input type="tel" placeholder="10-digit mobile number" maxlength="10" required>
+        </div>
+        <div class="form-group">
+          <label>🏠 સરનામું</label>
+          <textarea placeholder="Full address, City, State, Pincode" rows="3" required
+            style="resize:none;font-family:inherit;font-size:1.05rem;padding:14px 16px;border:2px solid rgba(0,0,0,0.1);outline:none;background:rgba(0,0,0,0.04);width:100%;transition:border-color 0.3s;clip-path:polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);"></textarea>
+        </div>
+        <div class="form-group">
+          <label>📦 Quantity પસંદ કરો</label>
+          <div class="qty-row">
+            <div class="qty-option">
+              <input type="radio" name="qty" id="q1" value="1">
+              <label for="q1">
+                <span class="qty-num">1</span>
+                <span class="qty-price">Bottle</span>
+              </label>
+            </div>
+            <div class="qty-option">
+              <input type="radio" name="qty" id="q2" value="2" checked>
+              <label for="q2">
+                <span class="qty-num">2</span>
+                <span class="qty-price">Best Value</span>
+              </label>
+            </div>
+            <div class="qty-option">
+              <input type="radio" name="qty" id="q3" value="3">
+              <label for="q3">
+                <span class="qty-num">3</span>
+                <span class="qty-price">Max Save</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span class="btn-text">🛒 Order Now — FREE Delivery + COD</span>
+          <span class="btn-loader"></span>
+        </button>
+
+        <div class="order-trust">
+          <div class="trust-badge"><span>🔒</span><span>Secure Order</span></div>
+          <div class="trust-badge"><span>🚚</span><span>Free Delivery</span></div>
+          <div class="trust-badge"><span>💵</span><span>Cash on Delivery</span></div>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== REVIEWS ===== -->
+    <section class="review-section reveal">
+      <p class="section-label">— Real Results —</p>
+      <h2 class="section-title">Customer<br>Experiences</h2>
+
+      <div class="review-cards">
+        <div class="review-card">
+          <div class="review-card-header">
+            <div class="reviewer-img">
+              <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200&q=80" alt="Reviewer">
+            </div>
+            <div class="reviewer-info">
+              <h4>Priya S., Surat</h4>
+              <div class="stars">★★★★★</div>
+              <div class="reviewer-tag">Verified Purchase</div>
+            </div>
+          </div>
+          <div class="review-result-img">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=450&q=80" alt="Result">
+          </div>
+          <div class="review-text">
+            "Regular use પછી body ઘણી હળવી લાગવા લાગી. Energy level પહેલા કરતાં સારું છે. Belly area માં improvement
+            feel થઈ."
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-card-header">
+            <div class="reviewer-img">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80" alt="Reviewer">
+            </div>
+            <div class="reviewer-info">
+              <h4>Rahul M., Ahmedabad</h4>
+              <div class="stars">★★★★★</div>
+              <div class="reviewer-tag">Verified Purchase</div>
+            </div>
+          </div>
+          <div class="review-result-img">
+            <img src="https://images.unsplash.com/photo-1571019613914-85f342c6a11e?w=450&q=80" alt="Result">
+          </div>
+          <div class="review-text">
+            "COD option ઘણું convenient હતું. Delivery fast. Regular use કર્યા પછી belly fat માં improvement અનુભવ્યો.
+            Recommend करूंगा!"
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-card-header">
+            <div class="reviewer-img">
+              <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=200&q=80" alt="Reviewer">
+            </div>
+            <div class="reviewer-info">
+              <h4>Meena K., Vadodara</h4>
+              <div class="stars">★★★★☆</div>
+              <div class="reviewer-tag">Verified Purchase</div>
+            </div>
+          </div>
+          <div class="review-result-img">
+            <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=450&q=80" alt="Result">
+          </div>
+          <div class="review-text">
+            "Digestion ઘણું better feel થઈ. Mornings માં heaviness ઓછી. Diet chart free મળ્યો — ઘણો useful. Thanks
+            Slimax!"
+          </div>
+        </div>
+      </div>
+      <p class="review-note">* Results વ્યક્તિ પ્રમાણે બદલાઈ શકે છે</p>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="faq-section reveal">
+      <p class="section-label">— FAQ —</p>
+      <h2 class="section-title">તમારા<br>સવાલ-જવાબ</h2>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>Slimax safe છે?</span>
+            <div class="faq-icon">+</div>
+          </div>
+          <div class="faq-a">આ Ayurvedic formulation છે, સામાન્ય રીતે safe માનવામાં આવે છે. Natural herbs ઉપયોગ કરવામાં
+            આવ્યા છે. GMP Certified & FSSAI Approved product.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>કેટલા સમયમાં result મળશે?</span>
+            <div class="faq-icon">+</div>
+          </div>
+          <div class="faq-a">Result body type, lifestyle અને diet પર depend કરે છે. Regular use અને proper diet સાથે
+            best results મળે. Individual results vary.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>Diet જરૂરી છે?</span>
+            <div class="faq-icon">+</div>
+          </div>
+          <div class="faq-a">હા, better result માટે healthy diet જરૂરી છે. Free diet chart order સાથે provide કરવામાં
+            આવે છે.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>Fatty liver માટે મદદ?</span>
+            <div class="faq-icon">+</div>
+          </div>
+          <div class="faq-a">Slimax liver health અને fat metabolism ને support કરે છે. Specific medical concerns માટે
+            doctor ની advice લો.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span>Delivery ક્યારે મળશે?</span>
+            <div class="faq-icon">+</div>
+          </div>
+          <div class="faq-a">Order confirm થયા પછી 3-7 working days માં delivery. Cash on Delivery available. Free
+            delivery on all orders.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DISCLAIMER ===== -->
+    <section class="disclaimer-section">
+      <div class="disclaimer-title">⚠️ Disclaimer</div>
+      <p>
+        આ product કોઈ disease ને cure કે treat કરવાનો દાવો કરતું નથી. Result વ્યક્તિ પ્રમાણે બદલાઈ શકે છે. Proper diet
+        અને lifestyle સાથે ઉપયોગ કરવો. Medical condition હોય તો doctor ની advice લેવી. FSSAI Reg. No. as applicable. ©
+        Slimax. All Rights Reserved.
+      </p>
+    </section>
+
+    <!-- FINAL CTA BAR -->
+    <div class="final-cta">
+      <div class="final-cta-text">
+        <p>🔥 Limited Stock</p>
+        <strong>Order Now — FREE Delivery!</strong>
+      </div>
+      <button class="final-cta-btn" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">
+        Order Now 👉
       </button>
-
-      <div class="order-trust">
-        <div class="trust-badge"><span>🔒</span><span>Secure Order</span></div>
-        <div class="trust-badge"><span>🚚</span><span>Free Delivery</span></div>
-        <div class="trust-badge"><span>💵</span><span>Cash on Delivery</span></div>
-      </div>
-    </form>
-  </section>
-
-  <!-- ===== REVIEWS ===== -->
-  <section class="review-section reveal">
-    <p class="section-label">— Real Results —</p>
-    <h2 class="section-title">Customer<br>Experiences</h2>
-
-    <div class="review-cards">
-      <div class="review-card">
-        <div class="review-card-header">
-          <div class="reviewer-img">
-            <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200&q=80" alt="Reviewer">
-          </div>
-          <div class="reviewer-info">
-            <h4>Priya S., Surat</h4>
-            <div class="stars">★★★★★</div>
-            <div class="reviewer-tag">Verified Purchase</div>
-          </div>
-        </div>
-        <div class="review-result-img">
-          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=450&q=80" alt="Result">
-        </div>
-        <div class="review-text">
-          "Regular use પછી body ઘણી હળવી લાગવા લાગી. Energy level પહેલા કરતાં સારું છે. Belly area માં improvement feel થઈ."
-        </div>
-      </div>
-
-      <div class="review-card">
-        <div class="review-card-header">
-          <div class="reviewer-img">
-            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80" alt="Reviewer">
-          </div>
-          <div class="reviewer-info">
-            <h4>Rahul M., Ahmedabad</h4>
-            <div class="stars">★★★★★</div>
-            <div class="reviewer-tag">Verified Purchase</div>
-          </div>
-        </div>
-        <div class="review-result-img">
-          <img src="https://images.unsplash.com/photo-1571019613914-85f342c6a11e?w=450&q=80" alt="Result">
-        </div>
-        <div class="review-text">
-          "COD option ઘણું convenient હતું. Delivery fast. Regular use કર્યા પછી belly fat માં improvement અનુભવ્યો. Recommend करूंगा!"
-        </div>
-      </div>
-
-      <div class="review-card">
-        <div class="review-card-header">
-          <div class="reviewer-img">
-            <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=200&q=80" alt="Reviewer">
-          </div>
-          <div class="reviewer-info">
-            <h4>Meena K., Vadodara</h4>
-            <div class="stars">★★★★☆</div>
-            <div class="reviewer-tag">Verified Purchase</div>
-          </div>
-        </div>
-        <div class="review-result-img">
-          <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=450&q=80" alt="Result">
-        </div>
-        <div class="review-text">
-          "Digestion ઘણું better feel થઈ. Mornings માં heaviness ઓછી. Diet chart free મળ્યો — ઘણો useful. Thanks Slimax!"
-        </div>
-      </div>
     </div>
-    <p class="review-note">* Results વ્યક્તિ પ્રમાણે બદલાઈ શકે છે</p>
-  </section>
 
-  <!-- ===== FAQ ===== -->
-  <section class="faq-section reveal">
-    <p class="section-label">— FAQ —</p>
-    <h2 class="section-title">તમારા<br>સવાલ-જવાબ</h2>
-
-    <div class="faq-list">
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">
-          <span>Slimax safe છે?</span>
-          <div class="faq-icon">+</div>
-        </div>
-        <div class="faq-a">આ Ayurvedic formulation છે, સામાન્ય રીતે safe માનવામાં આવે છે. Natural herbs ઉપયોગ કરવામાં આવ્યા છે. GMP Certified & FSSAI Approved product.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">
-          <span>કેટલા સમયમાં result મળશે?</span>
-          <div class="faq-icon">+</div>
-        </div>
-        <div class="faq-a">Result body type, lifestyle અને diet પર depend કરે છે. Regular use અને proper diet સાથે best results મળે. Individual results vary.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">
-          <span>Diet જરૂરી છે?</span>
-          <div class="faq-icon">+</div>
-        </div>
-        <div class="faq-a">હા, better result માટે healthy diet જરૂરી છે. Free diet chart order સાથે provide કરવામાં આવે છે.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">
-          <span>Fatty liver માટે મદદ?</span>
-          <div class="faq-icon">+</div>
-        </div>
-        <div class="faq-a">Slimax liver health અને fat metabolism ને support કરે છે. Specific medical concerns માટે doctor ની advice લો.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">
-          <span>Delivery ક્યારે મળશે?</span>
-          <div class="faq-icon">+</div>
-        </div>
-        <div class="faq-a">Order confirm થયા પછી 3-7 working days માં delivery. Cash on Delivery available. Free delivery on all orders.</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== DISCLAIMER ===== -->
-  <section class="disclaimer-section">
-    <div class="disclaimer-title">⚠️ Disclaimer</div>
-    <p>
-      આ product કોઈ disease ને cure કે treat કરવાનો દાવો કરતું નથી. Result વ્યક્તિ પ્રમાણે બદલાઈ શકે છે. Proper diet અને lifestyle સાથે ઉપયોગ કરવો. Medical condition હોય તો doctor ની advice લેવી. FSSAI Reg. No. as applicable. © Slimax. All Rights Reserved.
-    </p>
-  </section>
-
-  <!-- FINAL CTA BAR -->
-  <div class="final-cta">
-    <div class="final-cta-text">
-      <p>🔥 Limited Stock</p>
-      <strong>Order Now — FREE Delivery!</strong>
-    </div>
-    <button class="final-cta-btn" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">
-      Order Now 👉
-    </button>
   </div>
 
-</div>
+  <script>
+    // ===== BEFORE AFTER SLIDER =====
+    const container = document.getElementById('baContainer');
+    const baAfter = document.getElementById('baAfter');
+    const baDivider = document.getElementById('baDivider');
+    const baHandle = document.getElementById('baHandle');
 
-<script>
-// ===== BEFORE AFTER SLIDER =====
-const container = document.getElementById('baContainer');
-const baAfter = document.getElementById('baAfter');
-const baDivider = document.getElementById('baDivider');
-const baHandle = document.getElementById('baHandle');
+    let isDragging = false;
+    function setSlider(x) {
+      const rect = container.getBoundingClientRect();
+      let pct = ((x - rect.left) / rect.width) * 100;
+      pct = Math.max(5, Math.min(95, pct));
+      baAfter.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+      baDivider.style.left = pct + '%';
+      baHandle.style.left = pct + '%';
+    }
 
-let isDragging = false;
-function setSlider(x) {
-  const rect = container.getBoundingClientRect();
-  let pct = ((x - rect.left) / rect.width) * 100;
-  pct = Math.max(5, Math.min(95, pct));
-  baAfter.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
-  baDivider.style.left = pct + '%';
-  baHandle.style.left = pct + '%';
-}
+    container.addEventListener('mousedown', e => { isDragging = true; setSlider(e.clientX); });
+    container.addEventListener('touchstart', e => { isDragging = true; setSlider(e.touches[0].clientX); }, { passive: true });
+    document.addEventListener('mousemove', e => { if (isDragging) setSlider(e.clientX); });
+    document.addEventListener('touchmove', e => { if (isDragging) setSlider(e.touches[0].clientX); }, { passive: true });
+    document.addEventListener('mouseup', () => isDragging = false);
+    document.addEventListener('touchend', () => isDragging = false);
 
-container.addEventListener('mousedown', e => { isDragging = true; setSlider(e.clientX); });
-container.addEventListener('touchstart', e => { isDragging = true; setSlider(e.touches[0].clientX); }, {passive:true});
-document.addEventListener('mousemove', e => { if (isDragging) setSlider(e.clientX); });
-document.addEventListener('touchmove', e => { if (isDragging) setSlider(e.touches[0].clientX); }, {passive:true});
-document.addEventListener('mouseup', () => isDragging = false);
-document.addEventListener('touchend', () => isDragging = false);
+    // Init at 50%
+    baAfter.style.clipPath = 'inset(0 50% 0 0)';
 
-// Init at 50%
-baAfter.style.clipPath = 'inset(0 50% 0 0)';
+    // ===== FAQ =====
+    function toggleFaq(el) {
+      const item = el.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
 
-// ===== FAQ =====
-function toggleFaq(el) {
-  const item = el.parentElement;
-  const isOpen = item.classList.contains('open');
-  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-  if (!isOpen) item.classList.add('open');
-}
+    // ===== RIPPLE EFFECT on CTA =====
+    document.getElementById('heroCta').addEventListener('click', function (e) {
+      const r = document.createElement('span');
+      r.classList.add('ripple-el');
+      const rect = this.getBoundingClientRect();
+      r.style.left = (e.clientX - rect.left - 5) + 'px';
+      r.style.top = (e.clientY - rect.top - 5) + 'px';
+      this.appendChild(r);
+      setTimeout(() => r.remove(), 700);
+      setTimeout(() => document.getElementById('order').scrollIntoView({ behavior: 'smooth' }), 100);
+    });
 
-// ===== RIPPLE EFFECT on CTA =====
-document.getElementById('heroCta').addEventListener('click', function(e) {
-  const r = document.createElement('span');
-  r.classList.add('ripple-el');
-  const rect = this.getBoundingClientRect();
-  r.style.left = (e.clientX - rect.left - 5) + 'px';
-  r.style.top = (e.clientY - rect.top - 5) + 'px';
-  this.appendChild(r);
-  setTimeout(() => r.remove(), 700);
-  setTimeout(() => document.getElementById('order').scrollIntoView({behavior:'smooth'}), 100);
-});
+    // ===== ORDER FORM SUBMIT =====
+    function submitOrder(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.classList.add('loading');
+      setTimeout(() => {
+        btn.classList.remove('loading');
+        btn.innerHTML = '<span class="btn-text">✅ Order Placed! We will call you soon.</span>';
+        btn.style.background = 'linear-gradient(135deg, #2d8a4e, #1a5c34)';
+        btn.style.animation = 'none';
+      }, 2200);
+    }
 
-// ===== ORDER FORM SUBMIT =====
-function submitOrder(e) {
-  e.preventDefault();
-  const btn = document.getElementById('submitBtn');
-  btn.classList.add('loading');
-  setTimeout(() => {
-    btn.classList.remove('loading');
-    btn.innerHTML = '<span class="btn-text">✅ Order Placed! We will call you soon.</span>';
-    btn.style.background = 'linear-gradient(135deg, #2d8a4e, #1a5c34)';
-    btn.style.animation = 'none';
-  }, 2200);
-}
-
-// ===== SCROLL REVEAL =====
-const reveals = document.querySelectorAll('.reveal');
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
-  });
-}, { threshold: 0.12 });
-reveals.forEach(r => observer.observe(r));
-</script>
+    // ===== SCROLL REVEAL =====
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => observer.observe(r));
+  </script>
 </body>
+
 </html>
