@@ -192,6 +192,20 @@
       pointer-events: none;
     }
 
+    .hero-hook-wrap {
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-hook-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      object-position: center;
+    }
+
     .hero-badge {
       background: linear-gradient(135deg, var(--pink), var(--dark-pink));
       color: var(--white);
@@ -482,7 +496,7 @@
     }
 
     .cause-img {
-      width: 120px;
+      width: 180px;
       flex-shrink: 0;
       overflow: hidden;
       position: relative;
@@ -492,12 +506,10 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: saturate(0.8) hue-rotate(300deg);
       transition: filter 0.3s, transform 0.3s;
     }
 
     .cause-card:hover .cause-img img {
-      filter: saturate(1.2) hue-rotate(300deg);
       transform: scale(1.05);
     }
 
@@ -563,15 +575,15 @@
     .product-hero-img {
       position: relative;
       margin: 30px auto;
-      width: 220px;
-      height: 240px;
+      width: 320px;
+      height: 440px;
     }
 
     .product-hero-img img {
       width: 100%;
       height: 100%;
+      border-radius: 25%;
       object-fit: contain;
-      filter: drop-shadow(0 15px 50px rgba(190, 62, 153, 0.7));
       animation: floatY 3s ease-in-out infinite;
     }
 
@@ -580,8 +592,9 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
+      
       width: 260px;
-      height: 260px;
+      height: 360px;
       background: radial-gradient(circle, rgba(190, 62, 153, 0.15) 0%, transparent 70%);
       pointer-events: none;
     }
@@ -606,8 +619,8 @@
     }
 
     .feature-img {
-      width: 90px;
-      height: 90px;
+      width: 190px;
+      height: 190px;
       flex-shrink: 0;
       border-radius: 0;
       overflow: hidden;
@@ -739,7 +752,7 @@
 
     .mech-img {
       width: 100%;
-      height: 110px;
+      height: 190px;
       overflow: hidden;
       border-radius: 0;
       clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
@@ -790,7 +803,7 @@
     .ayur-hero-img {
       width: calc(100% - 40px);
       margin: 20px;
-      height: 200px;
+      height: 360px;
       overflow: hidden;
       clip-path: polygon(0 0, 100% 0, 100% 80%, 90% 100%, 0 100%);
       position: relative;
@@ -800,12 +813,10 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: saturate(0.6) brightness(0.7) hue-rotate(280deg);
       transition: filter 0.4s, transform 0.4s;
     }
 
     .ayur-hero-img:hover img {
-      filter: saturate(1) brightness(0.9) hue-rotate(280deg);
       transform: scale(1.04);
     }
 
@@ -844,7 +855,7 @@
     }
 
     .ayur-card .card-img {
-      height: 100px;
+      height: 140px;
       overflow: hidden;
     }
 
@@ -852,13 +863,13 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: hue-rotate(280deg) saturate(0.8);
+
       transition: transform 0.4s, filter 0.4s;
     }
 
     .ayur-card:hover .card-img img {
       transform: scale(1.08);
-      filter: hue-rotate(280deg) saturate(1.2);
+      /* filter: hue-rotate(280deg) saturate(1.2); */
     }
 
     .ayur-card .card-body {
@@ -1001,8 +1012,8 @@
     }
 
     .ing-img {
-      width: 130px;
-      height: 130px;
+      width: 180px;
+      height: 180px;
       flex-shrink: 0;
       overflow: hidden;
       clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
@@ -1076,7 +1087,7 @@
 
     .howuse-hero-img {
       width: 100%;
-      height: 180px;
+      height: 380px;
       overflow: hidden;
       clip-path: polygon(0 10%, 10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%);
       margin-bottom: 28px;
@@ -1086,8 +1097,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.7;
-      transition: opacity 0.3s, transform 0.4s;
+      /* opacity: 0.71; */
+      transition:  transform 0.4s;
     }
 
     .howuse-hero-img:hover img {
@@ -1118,8 +1129,8 @@
     }
 
     .step-img {
-      width: 80px;
-      height: 80px;
+      width: 180px;
+      height: 180px;
       flex-shrink: 0;
       overflow: hidden;
       clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
@@ -1295,7 +1306,7 @@
     }
 
     .ba-point-img {
-      height: 100px;
+      height: 150px;
       overflow: hidden;
     }
 
@@ -1304,12 +1315,10 @@
       height: 100%;
       object-fit: cover;
       transition: transform 0.4s;
-      filter: hue-rotate(280deg) saturate(0.6);
     }
 
     .ba-point:hover .ba-point-img img {
       transform: scale(1.08);
-      filter: hue-rotate(280deg) saturate(1.1);
     }
 
     .ba-point-text {
@@ -1362,7 +1371,7 @@
     }
 
     .cert-img {
-      width: 100px;
+      width: 150px;
       flex-shrink: 0;
       overflow: hidden;
     }
@@ -1437,7 +1446,7 @@
 
     .offer-hero-img {
       width: calc(100% - 40px);
-      height: 160px;
+      height: 360px;
       margin: 20px;
       overflow: hidden;
       clip-path: polygon(0 0, 100% 0, 100% 80%, 80% 100%, 0 100%);
@@ -1447,12 +1456,12 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(0.5) hue-rotate(280deg);
+      /* filter: brightness(0.5) hue-rotate(280deg); */
       transition: filter 0.3s, transform 0.3s;
     }
 
     .offer-hero-img:hover img {
-      filter: brightness(0.7) hue-rotate(280deg);
+      /* filter: brightness(0.7) hue-rotate(280deg); */
       transform: scale(1.04);
     }
 
@@ -2033,22 +2042,9 @@
 
     <!-- ===== HERO ===== -->
     <section class="hero">
-      <div class="hero-badge">🌿 Ayurvedic Formula</div>
-      <h1 class="hero-headline">
-        શું તમારું <span class="highlight">Motapa</span> ધીમે ધીમે વધી રહ્યું છે?
-      </h1>
-      <p class="hero-sub">
-        પેટ બહાર નીકળતું જાય છે, શરીર ભારે લાગે છે અને energy દરરોજ ઓછી થતી જાય છે? આ fatty body અને fatty organs ની
-        શરૂઆત હોઈ શકે છે...
-      </p>
-      <div class="hero-product-wrap">
-        <div class="glow-ring"></div>
-        <img src="./Image/Product.png" alt="Slimax Product"
-          onerror="this.style.background='linear-gradient(135deg,#86175a,#be3e99)';this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22260%22 height=%22280%22><rect width=%22260%22 height=%22280%22 fill=%22%2386175a%22 rx=%2220%22/><text x=%22130%22 y=%22140%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2228%22 font-weight=%22bold%22 dy=%220.35em%22>SLIMAX</text></svg>'">
+      <div class="hero-hook-wrap">
+        <img id="heroHookImg" class="hero-hook-img" src="" alt="Slimax Hero">
       </div>
-      <a href="#order" class="hero-cta" id="heroCta">
-        👉 આજથી Transformation શરૂ કરો
-      </a>
     </section>
 
     <!-- ===== PAIN SECTION ===== -->
@@ -2059,7 +2055,7 @@
       <div class="pain-grid">
         <div class="pain-item">
           <div class="pain-img-side">
-            <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=400&q=80" alt="Tired morning">
+            <img src="./Image/Cause1.png" alt="Tired morning">
           </div>
           <div class="pain-text-side">
             <span class="pain-icon">😴</span>
@@ -2068,7 +2064,7 @@
         </div>
         <div class="pain-item">
           <div class="pain-img-side">
-            <img src="https://images.unsplash.com/photo-1571019613914-85f342c6a11e?w=400&q=80" alt="Belly fat">
+            <img src="./Image/Cause2.png" alt="Belly fat">
           </div>
           <div class="pain-text-side">
             <span class="pain-icon">🫃</span>
@@ -2077,7 +2073,7 @@
         </div>
         <div class="pain-item">
           <div class="pain-img-side">
-            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Tight clothes">
+            <img src="./Image/Cause3.png" alt="Tight clothes">
           </div>
           <div class="pain-text-side">
             <span class="pain-icon">👗</span>
@@ -2086,7 +2082,7 @@
         </div>
         <div class="pain-item">
           <div class="pain-img-side">
-            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Low confidence">
+            <img src="./Image/Cause4.png" alt="Low confidence">
           </div>
           <div class="pain-text-side">
             <span class="pain-icon">😞</span>
@@ -2109,7 +2105,7 @@
         <div class="cause-card">
           <div class="cause-card-inner">
             <div class="cause-img">
-              <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=400&q=80" alt="Metabolism">
+              <img src="./Image/Problem6.png" alt="Metabolism">
             </div>
             <div class="cause-content">
               <div class="cause-num">01</div>
@@ -2122,7 +2118,7 @@
         <div class="cause-card">
           <div class="cause-card-inner">
             <div class="cause-img">
-              <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400&q=80" alt="Fat accumulation">
+              <img src="./Image/Problem7.png" alt="Fat accumulation">
             </div>
             <div class="cause-content">
               <div class="cause-num">02</div>
@@ -2135,7 +2131,7 @@
         <div class="cause-card">
           <div class="cause-card-inner">
             <div class="cause-img">
-              <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=80" alt="Digestive">
+              <img src="./Image/Problem8.png" alt="Digestive">
             </div>
             <div class="cause-content">
               <div class="cause-num">03</div>
@@ -2148,7 +2144,7 @@
         <div class="cause-card">
           <div class="cause-card-inner">
             <div class="cause-img">
-              <img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71?w=400&q=80" alt="Toxins">
+              <img src="./Image/Problem9.png" alt="Toxins">
             </div>
             <div class="cause-content">
               <div class="cause-num">04</div>
@@ -2161,7 +2157,7 @@
         <div class="cause-card">
           <div class="cause-card-inner">
             <div class="cause-img">
-              <img src="https://images.unsplash.com/photo-1551963831-b3b1ca40c98e?w=400&q=80" alt="Sedentary">
+              <img src="./Image/Problem10.png" alt="Sedentary">
             </div>
             <div class="cause-content">
               <div class="cause-num">05</div>
@@ -2185,14 +2181,14 @@
 
       <div class="product-hero-img">
         <div class="product-hex-bg"></div>
-        <img src="./Image/Product.png" alt="Slimax"
+        <img src="./Image/Intro.png" alt="Slimax"
           onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22240%22><rect width=%22220%22 height=%22240%22 fill=%22%2386175a%22 rx=%2215%22/><text x=%22110%22 y=%22120%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2224%22 font-weight=%22bold%22 dy=%220.35em%22>SLIMAX</text></svg>'">
       </div>
 
       <div class="product-features">
         <div class="feature-row">
           <div class="feature-img">
-            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=300&q=80" alt="Fat metabolism">
+            <img src="./Image/Pro1.png" alt="Fat metabolism">
           </div>
           <div class="feature-text">
             <h4>🔥 Fat Metabolism Support</h4>
@@ -2201,7 +2197,7 @@
         </div>
         <div class="feature-row">
           <div class="feature-img">
-            <img src="https://images.unsplash.com/photo-1544991936-9464fa430086?w=300&q=80" alt="Digestive">
+            <img src="./Image/Pro2.png" alt="Digestive">
           </div>
           <div class="feature-text">
             <h4>🌿 Digestive Activation</h4>
@@ -2210,7 +2206,7 @@
         </div>
         <div class="feature-row">
           <div class="feature-img">
-            <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=300&q=80" alt="Energy">
+            <img src="./Image/Pro3.png" alt="Energy">
           </div>
           <div class="feature-text">
             <h4>⚡ Energy Balance</h4>
@@ -2219,7 +2215,7 @@
         </div>
         <div class="feature-row">
           <div class="feature-img">
-            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=300&q=80" alt="Detox">
+            <img src="./Image/Pro4.png" alt="Detox">
           </div>
           <div class="feature-text">
             <h4>🧹 Detox Support</h4>
@@ -2241,7 +2237,7 @@
           </div>
           <div class="mech-content-wrap">
             <div class="mech-img">
-              <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400&q=80"
+              <img src="./Image/Improve11.png"
                 alt="Metabolism support">
             </div>
             <div class="mech-text">
@@ -2256,7 +2252,7 @@
           </div>
           <div class="mech-content-wrap">
             <div class="mech-img">
-              <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400&q=80" alt="Digestive">
+              <img src="./Image/Improve12.png" alt="Digestive">
             </div>
             <div class="mech-text">
               <h4>Digestive Activation</h4>
@@ -2270,7 +2266,7 @@
           </div>
           <div class="mech-content-wrap">
             <div class="mech-img">
-              <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&q=80" alt="Detox">
+              <img src="./Image/Improve13.png" alt="Detox">
             </div>
             <div class="mech-text">
               <h4>Detox Support</h4>
@@ -2284,7 +2280,7 @@
           </div>
           <div class="mech-content-wrap">
             <div class="mech-img">
-              <img src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=400&q=80" alt="Energy">
+              <img src="./Image/Improve14.png" alt="Energy">
             </div>
             <div class="mech-text">
               <h4>Energy Balance</h4>
@@ -2301,14 +2297,14 @@
       <h2 class="section-title">Ayurvedic<br>Science શું કહે છે?</h2>
 
       <div class="ayur-hero-img">
-        <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=500&q=80" alt="Ayurveda">
+        <img src="./Image/Doctor.png" alt="Ayurveda">
         <div class="overlay-text">Motapa = <span>Kapha + Ama</span></div>
       </div>
 
       <div class="ayur-cards">
         <div class="ayur-card">
           <div class="card-img">
-            <img src="https://images.unsplash.com/photo-1611241440698-2a9bce25cc1c?w=300&q=80" alt="Kapha">
+            <img src="./Image/Ayur1.png" alt="Kapha">
           </div>
           <div class="card-body">
             <div class="card-title">Kapha Imbalance</div>
@@ -2317,7 +2313,7 @@
         </div>
         <div class="ayur-card">
           <div class="card-img">
-            <img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71?w=300&q=80" alt="Ama">
+            <img src="./Image/Ayur2.png" alt="Ama">
           </div>
           <div class="card-body">
             <div class="card-title">Ama Buildup</div>
@@ -2326,7 +2322,7 @@
         </div>
         <div class="ayur-card">
           <div class="card-img">
-            <img src="https://images.unsplash.com/photo-1516534775068-ba3e7458af70?w=300&q=80" alt="Balance">
+            <img src="./Image/Ayur4.png" alt="Balance">
           </div>
           <div class="card-body">
             <div class="card-title">Slimax Solution</div>
@@ -2335,7 +2331,7 @@
         </div>
         <div class="ayur-card">
           <div class="card-img">
-            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=300&q=80" alt="Natural">
+            <img src="./Image/Ayur3.png" alt="Natural">
           </div>
           <div class="card-body">
             <div class="card-title">100% Natural</div>
@@ -2396,29 +2392,43 @@
       <div class="ing-scroll">
         <div class="ing-row">
           <div class="ing-img">
-            <img src="https://images.unsplash.com/photo-1571019613914-85f342c6a11e?w=300&q=80" alt="Herbal">
+            <img src="./Image/Ind15.png" alt="Guggul">
           </div>
           <div class="ing-text">
-            <h4>🌿 Herbal Fat Boosters</h4>
-            <p>Fat metabolism naturally boost કરતા powerful herbs — body ને fat burn mode માં લઈ જાય</p>
+            <h4>✔ Guggul</h4>
+            <p>Ayurveda में "Medohar" (fat reducing) माना जाता है</p>
           </div>
         </div>
         <div class="ing-row">
           <div class="ing-img">
-            <img src="https://images.unsplash.com/photo-1510471040976-3ded7df2c2f0?w=300&q=80" alt="Digestive herbs">
+            <img src="./Image/Ind16.png" alt="Cumin">
           </div>
           <div class="ing-text">
-            <h4>🔥 Digestive Support Herbs</h4>
-            <p>Agni (digestive fire) ઉત્પ્રેરક herbs — nutrients absorption ને optimize કરે</p>
+            <h4>✔ Cumin</h4>
+            <p>Nutrient absorption improve करता है</p>
           </div>
         </div>
         <div class="ing-row">
           <div class="ing-img">
-            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=300&q=80" alt="Detox">
+            <img src="./Image/Ind17.png" alt="Giloy">
           </div>
           <div class="ing-text">
-            <h4>✨ Natural Detoxifiers</h4>
-            <p>Ama (toxins) ઘટાડતા natural elements — organs ને clean અને healthy રાખે</p>
+            <h4>✔ Giloy</h4>
+            <p>Immunity + detoxification support</p>
+          </div>
+        </div>
+        <div class="ing-row">
+          <div class="ing-img">
+            <img src="./Image/Ind18.png" alt="Tulsi">
+          </div>
+          <div class="ing-text">
+            <h4>✔ Tulsi</h4>
+            <p>Metabolism balance + detox support</p>
+          </div>
+        </div>
+        <div class="ing-row">
+          <div class="ing-text" style="text-align: center; font-style: italic;">
+            <p>👉 "Carefully selected Ayurvedic ingredients"</p>
           </div>
         </div>
       </div>
@@ -2430,13 +2440,13 @@
       <h2 class="section-title">Slimax કઈ<br>રીતે વાપરવું?</h2>
 
       <div class="howuse-hero-img">
-        <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=500&q=80" alt="How to use">
+        <img src="./Image/Product.png" alt="How to use">
       </div>
 
       <div class="use-steps">
         <div class="use-step">
           <div class="step-img">
-            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=300&q=80" alt="Step 1">
+            <img src="./Image/How19.png" alt="Step 1">
           </div>
           <div class="step-text">
             <span class="step-num">Step 01</span>
@@ -2446,7 +2456,7 @@
         </div>
         <div class="use-step">
           <div class="step-img">
-            <img src="https://images.unsplash.com/photo-1505253758473-96b7015fcd40?w=300&q=80" alt="Regular use">
+            <img src="./Image/How20.png" alt="Regular use">
           </div>
           <div class="step-text">
             <span class="step-num">Step 02</span>
@@ -2456,7 +2466,7 @@
         </div>
         <div class="use-step">
           <div class="step-img">
-            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=300&q=80" alt="Diet">
+            <img src="./Image/How21.png" alt="Diet">
           </div>
           <div class="step-text">
             <span class="step-num">Step 03</span>
@@ -2474,11 +2484,11 @@
 
       <div class="ba-container" id="baContainer">
         <div class="ba-before">
-          <img src="https://images.unsplash.com/photo-1571019613914-85f342c6a11e?w=450&q=80" alt="Before">
+          <img src="./Image/Before.png" alt="Before">
           <div class="ba-label before">BEFORE</div>
         </div>
         <div class="ba-after" id="baAfter">
-          <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=450&q=80" alt="After">
+          <img src="./Image/After.png" alt="After">
           <div class="ba-label after">AFTER</div>
         </div>
         <div class="ba-divider" id="baDivider"></div>
@@ -2488,7 +2498,7 @@
       <div class="ba-points">
         <div class="ba-point">
           <div class="ba-point-img">
-            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=300&q=80" alt="Energy">
+            <img src="./Image/Fit4.png" alt="Energy">
           </div>
           <div class="ba-point-text">
             <p>Energy Level વધ્યું</p>
@@ -2496,7 +2506,7 @@
         </div>
         <div class="ba-point">
           <div class="ba-point-img">
-            <img src="https://images.unsplash.com/photo-1535914254981-b5012eebbd15?w=300&q=80" alt="Body light">
+            <img src="./Image/Fit1.png" alt="Body light">
           </div>
           <div class="ba-point-text">
             <p>Body Light Feel</p>
@@ -2504,7 +2514,7 @@
         </div>
         <div class="ba-point">
           <div class="ba-point-img">
-            <img src="https://images.unsplash.com/photo-1483721310020-03333e577078?w=300&q=80" alt="Belly">
+            <img src="./Image/Fit2.png" alt="Belly">
           </div>
           <div class="ba-point-text">
             <p>Belly Fat Reduce</p>
@@ -2512,7 +2522,7 @@
         </div>
         <div class="ba-point">
           <div class="ba-point-img">
-            <img src="https://images.unsplash.com/photo-1589156215223-8f7f2de5c6f1?w=300&q=80" alt="Confidence">
+            <img src="./Image/Fit3.png" alt="Confidence">
           </div>
           <div class="ba-point-text">
             <p>Confidence Boost</p>
@@ -2529,7 +2539,7 @@
       <div class="cert-grid">
         <div class="cert-item">
           <div class="cert-img">
-            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=300&q=80" alt="GMP">
+            <img src="./Image/Trust1.png" alt="GMP">
           </div>
           <div class="cert-body">
             <div class="cert-badge">GMP</div>
@@ -2539,7 +2549,7 @@
         </div>
         <div class="cert-item">
           <div class="cert-img">
-            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=300&q=80" alt="FSSAI">
+            <img src="./Image/Trust2.png" alt="FSSAI">
           </div>
           <div class="cert-body">
             <div class="cert-badge">FSSAI</div>
@@ -2549,7 +2559,7 @@
         </div>
         <div class="cert-item">
           <div class="cert-img">
-            <img src="https://images.unsplash.com/photo-1544991936-9464fa430086?w=300&q=80" alt="Ayurvedic">
+            <img src="./Image/Trust3.png" alt="Ayurvedic">
           </div>
           <div class="cert-body">
             <div class="cert-badge">AYURVEDIC</div>
@@ -2566,7 +2576,7 @@
       <h2 class="section-title">🔥 Special Offer<br>આજ માટે જ!</h2>
 
       <div class="offer-hero-img">
-        <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=500&q=80" alt="Offer">
+        <img src="./Image/Product.png" alt="Offer">
       </div>
 
       <div class="offer-boxes">
@@ -2614,38 +2624,6 @@
           <label>📞 ફોન નંબર</label>
           <input type="tel" placeholder="10-digit mobile number" maxlength="10" required>
         </div>
-        <div class="form-group">
-          <label>🏠 સરનામું</label>
-          <textarea placeholder="Full address, City, State, Pincode" rows="3" required
-            style="resize:none;font-family:inherit;font-size:1.05rem;padding:14px 16px;border:2px solid rgba(0,0,0,0.1);outline:none;background:rgba(0,0,0,0.04);width:100%;transition:border-color 0.3s;clip-path:polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);"></textarea>
-        </div>
-        <div class="form-group">
-          <label>📦 Quantity પસંદ કરો</label>
-          <div class="qty-row">
-            <div class="qty-option">
-              <input type="radio" name="qty" id="q1" value="1">
-              <label for="q1">
-                <span class="qty-num">1</span>
-                <span class="qty-price">Bottle</span>
-              </label>
-            </div>
-            <div class="qty-option">
-              <input type="radio" name="qty" id="q2" value="2" checked>
-              <label for="q2">
-                <span class="qty-num">2</span>
-                <span class="qty-price">Best Value</span>
-              </label>
-            </div>
-            <div class="qty-option">
-              <input type="radio" name="qty" id="q3" value="3">
-              <label for="q3">
-                <span class="qty-num">3</span>
-                <span class="qty-price">Max Save</span>
-              </label>
-            </div>
-          </div>
-        </div>
-
         <button type="submit" class="submit-btn" id="submitBtn">
           <span class="btn-text">🛒 Order Now — FREE Delivery + COD</span>
           <span class="btn-loader"></span>
@@ -2668,16 +2646,13 @@
         <div class="review-card">
           <div class="review-card-header">
             <div class="reviewer-img">
-              <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=200&q=80" alt="Reviewer">
+              <img src="./Image/Client24.png" alt="Reviewer">
             </div>
             <div class="reviewer-info">
               <h4>Priya S., Surat</h4>
               <div class="stars">★★★★★</div>
               <div class="reviewer-tag">Verified Purchase</div>
             </div>
-          </div>
-          <div class="review-result-img">
-            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=450&q=80" alt="Result">
           </div>
           <div class="review-text">
             "Regular use પછી body ઘણી હળવી લાગવા લાગી. Energy level પહેલા કરતાં સારું છે. Belly area માં improvement
@@ -2688,16 +2663,13 @@
         <div class="review-card">
           <div class="review-card-header">
             <div class="reviewer-img">
-              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80" alt="Reviewer">
+              <img src="./Image/Client26.png" alt="Reviewer">
             </div>
             <div class="reviewer-info">
               <h4>Rahul M., Ahmedabad</h4>
               <div class="stars">★★★★★</div>
               <div class="reviewer-tag">Verified Purchase</div>
             </div>
-          </div>
-          <div class="review-result-img">
-            <img src="https://images.unsplash.com/photo-1571019613914-85f342c6a11e?w=450&q=80" alt="Result">
           </div>
           <div class="review-text">
             "COD option ઘણું convenient હતું. Delivery fast. Regular use કર્યા પછી belly fat માં improvement અનુભવ્યો.
@@ -2708,16 +2680,13 @@
         <div class="review-card">
           <div class="review-card-header">
             <div class="reviewer-img">
-              <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=200&q=80" alt="Reviewer">
+              <img src="./Image/Client30.png" alt="Reviewer">
             </div>
             <div class="reviewer-info">
               <h4>Meena K., Vadodara</h4>
               <div class="stars">★★★★☆</div>
               <div class="reviewer-tag">Verified Purchase</div>
             </div>
-          </div>
-          <div class="review-result-img">
-            <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=450&q=80" alt="Result">
           </div>
           <div class="review-text">
             "Digestion ઘણું better feel થઈ. Mornings માં heaviness ઓછી. Diet chart free મળ્યો — ઘણો useful. Thanks
@@ -2827,6 +2796,24 @@
     // Init at 50%
     baAfter.style.clipPath = 'inset(0 50% 0 0)';
 
+    // ===== HERO HOOK IMAGE (RANDOM ON LOAD) =====
+    const heroHookImg = document.getElementById('heroHookImg');
+    if (heroHookImg) {
+      const hookImages = ['./Image/Hook1.png', './Image/Hook2.png', './Image/Hook3.png'];
+      const randomIndex = Math.floor(Math.random() * hookImages.length);
+      let fallbackStep = 1;
+      heroHookImg.src = hookImages[randomIndex];
+      heroHookImg.onerror = () => {
+        if (fallbackStep >= hookImages.length) {
+          heroHookImg.onerror = null;
+          return;
+        }
+        const nextIndex = (randomIndex + fallbackStep) % hookImages.length;
+        fallbackStep += 1;
+        heroHookImg.src = hookImages[nextIndex];
+      };
+    }
+
     // ===== FAQ =====
     function toggleFaq(el) {
       const item = el.parentElement;
@@ -2836,16 +2823,19 @@
     }
 
     // ===== RIPPLE EFFECT on CTA =====
-    document.getElementById('heroCta').addEventListener('click', function (e) {
-      const r = document.createElement('span');
-      r.classList.add('ripple-el');
-      const rect = this.getBoundingClientRect();
-      r.style.left = (e.clientX - rect.left - 5) + 'px';
-      r.style.top = (e.clientY - rect.top - 5) + 'px';
-      this.appendChild(r);
-      setTimeout(() => r.remove(), 700);
-      setTimeout(() => document.getElementById('order').scrollIntoView({ behavior: 'smooth' }), 100);
-    });
+    const heroCta = document.getElementById('heroCta');
+    if (heroCta) {
+      heroCta.addEventListener('click', function (e) {
+        const r = document.createElement('span');
+        r.classList.add('ripple-el');
+        const rect = this.getBoundingClientRect();
+        r.style.left = (e.clientX - rect.left - 5) + 'px';
+        r.style.top = (e.clientY - rect.top - 5) + 'px';
+        this.appendChild(r);
+        setTimeout(() => r.remove(), 700);
+        setTimeout(() => document.getElementById('order').scrollIntoView({ behavior: 'smooth' }), 100);
+      });
+    }
 
     // ===== ORDER FORM SUBMIT =====
     function submitOrder(e) {
